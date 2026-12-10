@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "package_url": "https://raw.githubusercontent.com/177shop-poe2/poe2-companion/main/agent-dist/package-v2.tar.gz",
+  "sha256": "b45466a73ebb987fda1fa09e7e2f2a0ebbd223bac9a0f3a618c69fef5401ab6f",
+  "hmac": "bf29d3f7e42f0296b6f7ae1a59ee129a655cdcdf12f8609b984b702a79b74def",
+  "issued_at": "2026-12-11T06:19:53+08:00"
+}
