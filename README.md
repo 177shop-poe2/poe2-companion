@@ -4,7 +4,7 @@ Windows绿色版工具，当前版本：2.4。
 
 ## 下载
 
-前往 [Releases](https://github.com/msy5556/poe2-companion/releases/latest) 下载 `流放之路2开荒助手_2.4_拖动看图版.zip`。
+前往 [Releases](https://github.com/msy5556/poe2-companion/releases/latest) 下载 `PoE2Companion_2.4_Windows_x64.zip`。
 
 ## 使用
 
