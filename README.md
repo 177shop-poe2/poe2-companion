@@ -1,10 +1,10 @@
 # 流放之路2开荒助手
 
-Windows绿色版工具，当前版本：2.4。
+Windows绿色版工具，当前版本：2.5。
 
 ## 下载
 
-前往 [Releases](https://github.com/msy5556/poe2-companion/releases/latest) 下载 `PoE2Companion_2.4_Windows_x64.zip`。
+前往 [Releases](https://github.com/msy5556/poe2-companion/releases/latest) 下载 `PoE2Companion_2.5_Windows_x64.zip`。
 
 ## 使用
 
@@ -19,6 +19,7 @@ Windows绿色版工具，当前版本：2.4。
 - 屏幕OCR补充识别等级与职业。
 - 等级总览、地图推荐、永久／进度奖励提醒。
 - 八职业双天赋路线，14张本地天赋图。
+- 前期技能/辅助宝石推荐（僧侣优先：冰川之刺＋冰冷同调→集中范围，连击终结不插主攻），在「职业成长／装备」查看。
 - 天赋图片窗口内缩放、拖动和阶段切换。
 
 ## 只读边界
@@ -27,4 +28,4 @@ Windows绿色版工具，当前版本：2.4。
 
 ## 当前绿色包校验
 
-SHA256：`8709DF210502B7393627B4D7A9A95AC0B01982E124A6116680662CC9001ACFA6`
+SHA256：`EF4FA0C4E01AE9F3BC3D246E217F851E508968796067640871713F1134BEC6C9`
