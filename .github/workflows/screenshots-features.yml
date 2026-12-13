@@ -1,0 +1,62 @@
+name: Feature screenshots v2.8
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  shots:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and launch v2.8, click features, screenshot
+        shell: pwsh
+        run: |
+          curl.exe -sL -o app.zip https://github.com/177shop-poe2/poe2-companion/releases/download/v2.8.0/PoE2Companion_2.8_Windows_x64.zip
+          Expand-Archive app.zip -DestinationPath D:\companion -Force
+          $exe = Get-ChildItem D:\companion -Recurse -Filter *.exe | Select-Object -First 1
+          Write-Host "EXE $($exe.FullName)"
+          $p = Start-Process $exe.FullName -PassThru -WorkingDirectory $exe.DirectoryName
+          pip install -q pywinauto pillow
+          Start-Sleep 10
+          @'
+          import time, os
+          from pywinauto import Desktop
+          from PIL import ImageGrab
+          os.makedirs("shots-features", exist_ok=True)
+          d = Desktop(backend="uia")
+          main = d.window(title_re=".*开荒助手.*")
+          main.wait("visible", timeout=30)
+          def grab(win, name):
+              win.set_focus(); time.sleep(1)
+              r = win.rectangle()
+              img = ImageGrab.grab(bbox=(r.left, r.top, r.right, r.bottom))
+              img.save(f"shots-features/{name}.png")
+              print(name, img.size, win.window_text())
+          def top_titles():
+              return [w.window_text() for w in d.windows() if w.window_text()]
+          grab(main, "01-home")
+          items = [("等级总览","02-overview"),("职业成长／装备","03-build"),("天赋图片","04-talents"),("全部清单","05-checklist"),("设置","06-settings")]
+          for label, name in items:
+              try:
+                  before = set(top_titles())
+                  btn = main.child_window(title=label, control_type="Button")
+                  btn.click_input(); time.sleep(3)
+                  wins = [w for w in d.windows() if w.window_text() and "开荒助手" not in w.window_text()]
+                  dlg = wins[-1] if wins else main
+                  grab(dlg, name)
+                  if dlg is not main:
+                      try: dlg.close()
+                      except Exception: dlg.type_keys("{ESC}")
+                      time.sleep(1)
+              except Exception as e:
+                  print("FAIL", label, repr(e))
+          print("DONE", os.listdir("shots-features"))
+          '@ | Set-Content shots.py -Encoding utf8
+          python shots.py
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+      - name: Commit screenshots
+        shell: pwsh
+        run: |
+          git config user.name "177shop-poe2"
+          git config user.email "actions@github.com"
+          git add shots-features
+          git commit -m "v2.8 feature screenshots"
+          git push
