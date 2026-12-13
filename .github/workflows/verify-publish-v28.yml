@@ -11,7 +11,7 @@ jobs:
           curl.exe -sL -o PoE2Companion_2.8_Windows_x64.zip https://177shop.com/companion28-x7k9.zip
           $h = (Get-FileHash PoE2Companion_2.8_Windows_x64.zip -Algorithm SHA256).Hash.ToLower()
           Write-Host "sha256=$h"
-          if ($h -ne "481ee0fac82e4ecaf70ad29debfe1f342b3df509a610e5f7d501ba44f8c5732d") { throw "hash mismatch" }
+          if ($h -ne "7a60f288d19505c04a4425b245a6c14782846048a5af8d07822ef3bd5a9ddbb6") { throw "hash mismatch" }
       - name: Launch v2.8 from Chinese path and screenshot
         shell: pwsh
         env: {GH_TOKEN: "${{ github.token }}"}
@@ -46,4 +46,4 @@ jobs:
         shell: pwsh
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          gh release create v2.8.0 PoE2Companion_2.8_Windows_x64.zip --repo 177shop-poe2/poe2-companion --title "流放之路2开荒助手 v2.8" --notes "首页改版：直接显示推荐流派/学什么技能/辅助宝石顺序/天赋方向，识别到职业后自动切换本职业（天赋图片与职业成长弹窗同样自动按本职业）；删掉「1.0前瞻」按钮，换成 177shop.com 工具站入口；首页可手动填等级（填一次，之后升级由日志自动跟随，不用开人物面板）。含 v2.7 全部修复（Steam 日志自动查找、宝石推荐）。发布前经 GitHub Actions Windows 实机启动验证（中文路径）。完整解压后双击 exe，勿只拖 exe。SHA256 481ee0fac82e4ecaf70ad29debfe1f342b3df509a610e5f7d501ba44f8c5732d"
+          gh release create v2.8.0 PoE2Companion_2.8_Windows_x64.zip --repo 177shop-poe2/poe2-companion --title "流放之路2开荒助手 v2.8" --notes "首页改版：直接显示推荐流派/学什么技能/辅助宝石顺序/天赋方向，识别到职业后自动切换本职业（天赋图片与职业成长弹窗同样自动按本职业）；删掉「1.0前瞻」按钮，换成 177shop.com 工具站入口；首页可手动填等级（填一次，之后升级由日志自动跟随，不用开人物面板）。含 v2.7 全部修复（Steam 日志自动查找、宝石推荐）。发布前经 GitHub Actions Windows 实机启动验证（中文路径）。完整解压后双击 exe，勿只拖 exe。SHA256 7a60f288d19505c04a4425b245a6c14782846048a5af8d07822ef3bd5a9ddbb6"
