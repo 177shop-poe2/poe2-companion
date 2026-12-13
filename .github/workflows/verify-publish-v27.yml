@@ -1,0 +1,51 @@
+name: Verify and publish v2.7
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Test v2.6 (control, informational)
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          curl.exe -sL -o v26.zip https://github.com/177shop-poe2/poe2-companion/releases/download/v2.6.0/PoE2Companion_2.6_Windows_x64.zip
+          $dest = "D:\360test26"
+          Expand-Archive v26.zip -DestinationPath $dest -Force
+          $exe = Get-ChildItem $dest -Recurse -Filter *.exe | Select-Object -First 1
+          Write-Host "EXE: $($exe.FullName)"
+          $p = Start-Process $exe.FullName -PassThru -WorkingDirectory $exe.DirectoryName
+          Start-Sleep 15
+          $p.Refresh()
+          Write-Host "v2.6 alive=$(-not $p.HasExited) title='$($p.MainWindowTitle)'"
+          if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
+      - name: Download v2.7 candidate and verify hash
+        shell: pwsh
+        run: |
+          curl.exe -sL -o PoE2Companion_2.7_Windows_x64.zip https://177shop.com/companion27-9x4k.zip
+          $h = (Get-FileHash PoE2Companion_2.7_Windows_x64.zip -Algorithm SHA256).Hash.ToLower()
+          Write-Host "sha256=$h"
+          if ($h -ne "48ac171265367d4934ce5f77c70cfaa875b1b49c9935bec03cb4919dacfcc520") { throw "hash mismatch" }
+      - name: Launch v2.7 from Chinese path
+        shell: pwsh
+        run: |
+          $dest = "D:\360安全浏览器下载\PoE2Companion_2.7_Windows_x64"
+          Expand-Archive PoE2Companion_2.7_Windows_x64.zip -DestinationPath $dest -Force
+          $exe = Get-ChildItem $dest -Recurse -Filter *.exe | Select-Object -First 1
+          Write-Host "EXE: $($exe.FullName)"
+          Get-ChildItem $exe.DirectoryName | Select-Object Name
+          $p = Start-Process $exe.FullName -PassThru -WorkingDirectory $exe.DirectoryName
+          Start-Sleep 20
+          $p.Refresh()
+          Write-Host "v2.7 alive=$(-not $p.HasExited) title='$($p.MainWindowTitle)'"
+          if ($p.HasExited) { throw "v2.7 exited early code=$($p.ExitCode)" }
+          if ($p.MainWindowTitle -eq "Error") { throw "v2.7 shows Error dialog" }
+          if (-not $p.MainWindowTitle) { throw "v2.7 no main window title" }
+          Stop-Process -Id $p.Id -Force
+          Write-Host "LAUNCH-OK"
+      - name: Publish v2.7 and delete bad v2.6
+        shell: pwsh
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh release create v2.7.0 PoE2Companion_2.7_Windows_x64.zip --repo 177shop-poe2/poe2-companion --title "流放之路2开荒助手 v2.7" --notes "修复 v2.6 启动报 Failed to start embedded python interpreter：移除 exe 旁多余 DLL 副本，结构与原版一致。含 Steam 国际服 Client.txt 自动查找（不用开人物面板）与前期技能/辅助宝石推荐。发布前经 GitHub Actions Windows 实机启动验证（中文路径）。完整解压后双击 exe，勿只拖 exe。SHA256 48ac171265367d4934ce5f77c70cfaa875b1b49c9935bec03cb4919dacfcc520"
+          gh release delete v2.6.0 --repo 177shop-poe2/poe2-companion --cleanup-tag --yes
