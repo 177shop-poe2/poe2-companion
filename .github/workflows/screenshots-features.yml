@@ -29,7 +29,7 @@ jobs:
               r = win.rectangle()
               img = ImageGrab.grab(bbox=(r.left, r.top, r.right, r.bottom))
               img.save(f"shots-features/{name}.png")
-              print(name, img.size, win.window_text())
+              print(name, img.size)
           def top_titles():
               return [w.window_text() for w in d.windows() if w.window_text()]
           grab(main, "01-home")
@@ -50,7 +50,7 @@ jobs:
                   print("FAIL", label, repr(e))
           print("DONE", os.listdir("shots-features"))
           '@ | Set-Content shots.py -Encoding utf8
-          python shots.py
+          $env:PYTHONUTF8="1"; python shots.py
           Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
       - name: Commit screenshots
         shell: pwsh
