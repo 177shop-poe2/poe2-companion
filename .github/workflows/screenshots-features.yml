@@ -1,4 +1,4 @@
-name: Feature screenshots v2.8
+name: Feature screenshots v2.9
 on: workflow_dispatch
 permissions: {contents: write}
 jobs:
@@ -6,10 +6,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download and launch v2.8, click features, screenshot
+      - name: Download and launch v2.9, click features, screenshot
         shell: pwsh
         run: |
-          curl.exe -sL -o app.zip https://github.com/177shop-poe2/poe2-companion/releases/download/v2.8.0/PoE2Companion_2.8_Windows_x64.zip
+          curl.exe -sL -o app.zip https://github.com/177shop-poe2/poe2-companion/releases/download/v2.9.0/PoE2Companion_2.9_Windows_x64.zip
           Expand-Archive app.zip -DestinationPath D:\companion -Force
           $exe = Get-ChildItem D:\companion -Recurse -Filter *.exe | Select-Object -First 1
           Write-Host "EXE $($exe.FullName)"
@@ -20,15 +20,17 @@ jobs:
           import time, os
           from pywinauto import Desktop
           from PIL import ImageGrab
-          os.makedirs("shots-features", exist_ok=True)
+          os.makedirs("shots-v29", exist_ok=True)
           d = Desktop(backend="uia")
           main = d.window(title_re=".*开荒助手.*")
           main.wait("visible", timeout=30)
           def grab(win, name):
+              try: win.move_window(x=0, y=0)
+              except Exception as e: print("move fail", e)
               win.set_focus(); time.sleep(1)
               r = win.rectangle()
               img = ImageGrab.grab(bbox=(r.left, r.top, r.right, r.bottom))
-              img.save(f"shots-features/{name}.png")
+              img.save(f"shots-v29/{name}.png")
               print(name, img.size)
           def top_titles():
               return [w.window_text() for w in d.windows() if w.window_text()]
@@ -42,13 +44,17 @@ jobs:
                   wins = [w for w in d.windows() if w.window_text() and "开荒助手" not in w.window_text()]
                   dlg = wins[-1] if wins else main
                   grab(dlg, name)
+                  if name in ("02-overview","05-checklist","03-build"):
+                      for i in range(6):
+                          dlg.type_keys("{PGDN}"); time.sleep(0.4)
+                      grab(dlg, name+"-scroll")
                   if dlg is not main:
                       try: dlg.close()
                       except Exception: dlg.type_keys("{ESC}")
                       time.sleep(1)
               except Exception as e:
                   print("FAIL", label, repr(e))
-          print("DONE", os.listdir("shots-features"))
+          print("DONE", os.listdir("shots-v29"))
           '@ | Set-Content shots.py -Encoding utf8
           $env:PYTHONUTF8="1"; python shots.py
           Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
@@ -57,6 +63,6 @@ jobs:
         run: |
           git config user.name "177shop-poe2"
           git config user.email "actions@github.com"
-          git add shots-features
-          git commit -m "v2.8 feature screenshots"
+          git add shots-v29
+          git commit -m "v2.9 feature screenshots"
           git push
