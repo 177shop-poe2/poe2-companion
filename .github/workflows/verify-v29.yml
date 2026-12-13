@@ -1,0 +1,40 @@
+name: verify-release-v29
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Download package
+        shell: pwsh
+        run: |
+          curl.exe -sL -o PoE2Companion_2.9_Windows_x64.zip https://177shop.com/companion29-7f3k9d.zip
+          $h = (Get-FileHash PoE2Companion_2.9_Windows_x64.zip -Algorithm SHA256).Hash.ToLower()
+          Write-Host "sha256=$h"
+          if ($h -ne "19c5b07b7d1b77a2181117e5abd75038eef4c9125698bbb465e8a8fddf0e64e9") { throw "sha mismatch" }
+      - name: Extract to Chinese path and launch
+        shell: pwsh
+        run: |
+          $dest = "D:\360安全浏览器下载\流放之路2开荒助手29"
+          New-Item -ItemType Directory -Force $dest | Out-Null
+          Expand-Archive PoE2Companion_2.9_Windows_x64.zip -DestinationPath $dest -Force
+          $exe = Get-ChildItem $dest -Recurse -Filter *.exe | Select-Object -First 1
+          Write-Host "exe=$($exe.FullName)"
+          $p = Start-Process $exe.FullName -PassThru
+          Start-Sleep -Seconds 12
+          $p.Refresh()
+          if ($p.HasExited) { throw "process exited early code=$($p.ExitCode)" }
+          Write-Host "alive pid=$($p.Id) title=$($p.MainWindowTitle)"
+          if ($p.MainWindowTitle -notlike "*开荒助手*") { throw "window title unexpected: $($p.MainWindowTitle)" }
+          $err = Get-Process | Where-Object { $_.MainWindowTitle -like "*Error*" }
+          if ($err) { throw "error window found" }
+          Stop-Process -Id $p.Id -Force
+          Write-Host "LAUNCH-OK"
+      - name: Publish release v2.9.0
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v2.9.0 PoE2Companion_2.9_Windows_x64.zip --repo 177shop-poe2/poe2-companion --title "流放之路2开荒助手 v2.9" --notes "1.0新赛季版：老赛季内容全部移除（0.5.5/间歇章/1.0前瞻），新增第五章奥瑞亚+第六章区域与必拿奖励、决斗者武器大师旋风斩/暗影渗透者陷阱开荒推荐、全职业1.0标注；网站入口改低调。绿色免安装，解压即用，不读游戏内存。SHA256: 19c5b07b7d1b77a2181117e5abd75038eef4c9125698bbb465e8a8fddf0e64e9。已在GitHub Actions Windows实机验证启动（中文路径解压、主窗口正常、无Error弹窗）后发布。"
