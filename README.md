@@ -1,9 +1,9 @@
 # 流放之路2开荒助手
 
-Windows绿色版工具，当前版本：2.6。
+Windows绿色版工具，当前版本：2.7。
 
 ## 下载
-前往 [Releases](https://github.com/177shop-poe2/poe2-companion/releases/latest) 下载 `PoE2Companion_2.6_Windows_x64.zip`。
+前往 [Releases](https://github.com/177shop-poe2/poe2-companion/releases/latest) 下载 `PoE2Companion_2.7_Windows_x64.zip`。
 
 ## 使用
 1. 完整解压ZIP，不要在压缩包内直接运行，不要只把exe拖走（exe必须和`_internal`文件夹在一起，否则报python313.dll找不到）。
@@ -22,4 +22,4 @@ Windows绿色版工具，当前版本：2.6。
 不读写游戏内存，不注入，不自动点击，不发送游戏输入，不修改游戏文件。
 
 ## 当前绿色包校验
-SHA256：`263b1079b75837f2530508560ff00e00dbdeb08888f4d84e65be9d17a11d9ed0`
+SHA256：`a79ae7836c40bc8ed249470fe6782ee480e19b8a785e8ca27d279aa896d6f113`
