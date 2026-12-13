@@ -25,7 +25,7 @@ jobs:
           curl.exe -sL -o PoE2Companion_2.7_Windows_x64.zip https://177shop.com/companion27-9x4k.zip
           $h = (Get-FileHash PoE2Companion_2.7_Windows_x64.zip -Algorithm SHA256).Hash.ToLower()
           Write-Host "sha256=$h"
-          if ($h -ne "48ac171265367d4934ce5f77c70cfaa875b1b49c9935bec03cb4919dacfcc520") { throw "hash mismatch" }
+          if ($h -ne "a79ae7836c40bc8ed249470fe6782ee480e19b8a785e8ca27d279aa896d6f113") { throw "hash mismatch" }
       - name: Launch v2.7 from Chinese path
         shell: pwsh
         run: |
@@ -48,5 +48,5 @@ jobs:
         shell: pwsh
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          gh release create v2.7.0 PoE2Companion_2.7_Windows_x64.zip --repo 177shop-poe2/poe2-companion --title "流放之路2开荒助手 v2.7" --notes "修复 v2.6 启动报 Failed to start embedded python interpreter：移除 exe 旁多余 DLL 副本，结构与原版一致。含 Steam 国际服 Client.txt 自动查找（不用开人物面板）与前期技能/辅助宝石推荐。发布前经 GitHub Actions Windows 实机启动验证（中文路径）。完整解压后双击 exe，勿只拖 exe。SHA256 48ac171265367d4934ce5f77c70cfaa875b1b49c9935bec03cb4919dacfcc520"
+          gh release create v2.7.0 PoE2Companion_2.7_Windows_x64.zip --repo 177shop-poe2/poe2-companion --title "流放之路2开荒助手 v2.7" --notes "修复 v2.6 启动报 Failed to start embedded python interpreter：移除 exe 旁多余 DLL 副本，结构与原版一致。含 Steam 国际服 Client.txt 自动查找（不用开人物面板）与前期技能/辅助宝石推荐。发布前经 GitHub Actions Windows 实机启动验证（中文路径）。完整解压后双击 exe，勿只拖 exe。SHA256 a79ae7836c40bc8ed249470fe6782ee480e19b8a785e8ca27d279aa896d6f113"
           gh release delete v2.6.0 --repo 177shop-poe2/poe2-companion --cleanup-tag --yes
