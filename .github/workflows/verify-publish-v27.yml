@@ -17,7 +17,7 @@ jobs:
           $p = Start-Process $exe.FullName -PassThru -WorkingDirectory $exe.DirectoryName
           Start-Sleep 15
           $p.Refresh()
-          Write-Host "v2.6 alive=$(-not $p.HasExited) title='$($p.MainWindowTitle)'"
+          Write-Host "::warning::v2.6 alive=$(-not $p.HasExited) title=$($p.MainWindowTitle)"
           if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
       - name: Download v2.7 candidate and verify hash
         shell: pwsh
@@ -37,7 +37,8 @@ jobs:
           $p = Start-Process $exe.FullName -PassThru -WorkingDirectory $exe.DirectoryName
           Start-Sleep 20
           $p.Refresh()
-          Write-Host "v2.7 alive=$(-not $p.HasExited) title='$($p.MainWindowTitle)'"
+          Write-Host "::warning::v2.7 alive=$(-not $p.HasExited) title=$($p.MainWindowTitle)"
+          Get-Process | Where-Object { $_.MainWindowTitle } | ForEach-Object { Write-Host "::warning::win pid=$($_.Id) name=$($_.ProcessName) title=$($_.MainWindowTitle)" }
           if ($p.HasExited) { throw "v2.7 exited early code=$($p.ExitCode)" }
           if ($p.MainWindowTitle -eq "Error") { throw "v2.7 shows Error dialog" }
           if (-not $p.MainWindowTitle) { throw "v2.7 no main window title" }
