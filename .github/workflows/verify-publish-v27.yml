@@ -22,7 +22,7 @@ jobs:
       - name: Download v2.7 candidate and verify hash
         shell: pwsh
         run: |
-          curl.exe -sL -o PoE2Companion_2.7_Windows_x64.zip https://177shop.com/companion27-9x4k.zip
+          curl.exe -sL -o PoE2Companion_2.7_Windows_x64.zip https://177shop.com/companion27b-7m2q.zip
           $h = (Get-FileHash PoE2Companion_2.7_Windows_x64.zip -Algorithm SHA256).Hash.ToLower()
           Write-Host "sha256=$h"
           if ($h -ne "a79ae7836c40bc8ed249470fe6782ee480e19b8a785e8ca27d279aa896d6f113") { throw "hash mismatch" }
