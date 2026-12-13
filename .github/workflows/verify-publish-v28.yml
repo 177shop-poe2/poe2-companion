@@ -28,18 +28,6 @@ jobs:
           if ($p.HasExited) { throw "v2.8 exited early code=$($p.ExitCode)" }
           if ($p.MainWindowTitle -eq "Error") { throw "v2.8 shows Error dialog" }
           if (-not $p.MainWindowTitle) { throw "v2.8 no main window title" }
-          try {
-            Add-Type -AssemblyName System.Windows.Forms,System.Drawing
-            $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-            $bmp = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
-            $g = [System.Drawing.Graphics]::FromImage($bmp)
-            $g.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
-            $bmp.Save("$PWD\v28-home.png", [System.Drawing.Imaging.ImageFormat]::Png)
-            $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\v28-home.png"))
-            @{message="v2.8 homepage screenshot (verify)"; content=$b64} | ConvertTo-Json | Out-File -Encoding utf8 shot.json
-            gh api -X PUT repos/177shop-poe2/poe2-companion/contents/shots/v28-home.png --input shot.json | Out-Null
-            Write-Host "screenshot uploaded"
-          } catch { Write-Host "::warning::screenshot failed: $_" }
           Stop-Process -Id $p.Id -Force
           Write-Host "LAUNCH-OK"
       - name: Publish v2.8
