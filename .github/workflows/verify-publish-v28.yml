@@ -1,0 +1,49 @@
+name: Verify and publish v2.8
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Download v2.8 candidate and verify hash
+        shell: pwsh
+        run: |
+          curl.exe -sL -o PoE2Companion_2.8_Windows_x64.zip https://177shop.com/companion28-x7k9.zip
+          $h = (Get-FileHash PoE2Companion_2.8_Windows_x64.zip -Algorithm SHA256).Hash.ToLower()
+          Write-Host "sha256=$h"
+          if ($h -ne "481ee0fac82e4ecaf70ad29debfe1f342b3df509a610e5f7d501ba44f8c5732d") { throw "hash mismatch" }
+      - name: Launch v2.8 from Chinese path and screenshot
+        shell: pwsh
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          $dest = "D:\360安全浏览器下载\PoE2Companion_2.8_Windows_x64"
+          Expand-Archive PoE2Companion_2.8_Windows_x64.zip -DestinationPath $dest -Force
+          $exe = Get-ChildItem $dest -Recurse -Filter *.exe | Select-Object -First 1
+          Write-Host "EXE: $($exe.FullName)"
+          $p = Start-Process $exe.FullName -PassThru -WorkingDirectory $exe.DirectoryName
+          Start-Sleep 20
+          $p.Refresh()
+          Write-Host "::warning::v2.8 alive=$(-not $p.HasExited) title=$($p.MainWindowTitle)"
+          Get-Process | Where-Object { $_.MainWindowTitle } | ForEach-Object { Write-Host "::warning::win pid=$($_.Id) name=$($_.ProcessName) title=$($_.MainWindowTitle)" }
+          if ($p.HasExited) { throw "v2.8 exited early code=$($p.ExitCode)" }
+          if ($p.MainWindowTitle -eq "Error") { throw "v2.8 shows Error dialog" }
+          if (-not $p.MainWindowTitle) { throw "v2.8 no main window title" }
+          try {
+            Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+            $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
+            $bmp.Save("$PWD\v28-home.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\v28-home.png"))
+            @{message="v2.8 homepage screenshot (verify)"; content=$b64} | ConvertTo-Json | Out-File -Encoding utf8 shot.json
+            gh api -X PUT repos/177shop-poe2/poe2-companion/contents/shots/v28-home.png --input shot.json | Out-Null
+            Write-Host "screenshot uploaded"
+          } catch { Write-Host "::warning::screenshot failed: $_" }
+          Stop-Process -Id $p.Id -Force
+          Write-Host "LAUNCH-OK"
+      - name: Publish v2.8
+        shell: pwsh
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh release create v2.8.0 PoE2Companion_2.8_Windows_x64.zip --repo 177shop-poe2/poe2-companion --title "流放之路2开荒助手 v2.8" --notes "首页改版：直接显示推荐流派/学什么技能/辅助宝石顺序/天赋方向，识别到职业后自动切换本职业（天赋图片与职业成长弹窗同样自动按本职业）；删掉「1.0前瞻」按钮，换成 177shop.com 工具站入口；首页可手动填等级（填一次，之后升级由日志自动跟随，不用开人物面板）。含 v2.7 全部修复（Steam 日志自动查找、宝石推荐）。发布前经 GitHub Actions Windows 实机启动验证（中文路径）。完整解压后双击 exe，勿只拖 exe。SHA256 481ee0fac82e4ecaf70ad29debfe1f342b3df509a610e5f7d501ba44f8c5732d"
