@@ -1,0 +1,10 @@
+name: Upload voice packs to release
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release upload voice-packs-20261214 downloads/filter-voice/*.zip --repo 177shop-poe2/poe2-companion --clobber
