@@ -17,7 +17,7 @@ QScrollBar::handle:vertical{background:#7d8aa0;border-radius:7px;min-height:56px
 QScrollBar::handle:vertical:hover{background:#a8b6cc;}
 QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}
 QScrollBar::add-page:vertical,QScrollBar::sub-page:vertical{background:transparent;}
-QCheckBox::indicator{width:20px;height:20px;}
+QCheckBox::indicator{width:20px;height:20px;border:2px solid #8a97ad;border-radius:4px;background:#14181f;}QCheckBox::indicator:checked{background:#b89553;border-color:#e7c678;}
 """
 
 def _big_label(text, size, color, bold=False):
@@ -41,7 +41,7 @@ class RewardWidget(QFrame):
         top.addWidget(box)
         tier = reward.get('tier', 'permanent')
         badge = _big_label(TIER_NAMES.get(tier, tier), 13, TIER_COLORS.get(tier, '#ffffff'), True)
-        badge.setMinimumWidth(78)
+        badge.setMinimumWidth(86)
         top.addWidget(badge)
         top.addWidget(_big_label(reward.get('title', ''), 17, '#f6f1e6', True), 1)
         layout.addLayout(top)
@@ -58,8 +58,9 @@ class ChecklistDialog(QDialog):
     def __init__(self, store, parent=None):
         super().__init__(parent)
         self.store = store
-        self.setWindowTitle('全部剧情必拿清单 · 1.0')
-        self.resize(780, 860)
+        self.setWindowTitle('全部剧情必拿清单 · 1.0（助手 v2.9.1）')
+        _avail = QApplication.primaryScreen().availableGeometry() if QApplication.primaryScreen() else None
+        self.resize(780, min(860, _avail.height() - 60) if _avail else 860)
         self.setMinimumSize(620, 560)
         root = QVBoxLayout(self)
         root.setContentsMargins(16, 14, 16, 14)
