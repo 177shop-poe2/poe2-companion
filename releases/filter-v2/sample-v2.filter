@@ -1,0 +1,235 @@
+# 177shop price tiers S/A/B/C/D/E | snapshot 2026-12-17/18 poe2way (GGG Currency Exchange) | D:E=249 | not live prices
+
+Show
+    BaseType == "Mirror of Kalandra" "Hinekora's Lock" "Mark of Silas" "Perfect Flux"
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 45 45 255
+    SetBackgroundColor 196 0 0 255
+    PlayAlertSound 6 300
+    PlayEffect Red
+    MinimapIcon 0 Red Star
+
+Show
+    BaseType == "Undying Hide" "Eternal Gold" "Sovereign Iron" "Ancient Jawbone" "Raven's Reflection" "Sevira's Second Signet" "Sevira's Third Signet" "Sevira's First Signet" "Kulemak's Invitation" "Fracturing Orb" "Perfect Chaos Orb" "Auric Gold" "Head of the King" "Ancient Collarbone" "Perfect Exalted Orb" "Divine Orb" "Ancient Rib" "Orb of Extraction" "Sanguine Iron" "Bloodvial of Komaki" "Vaal Catalysing Infuser"
+    SetFontSize 45
+    SetTextColor 255 45 45 255
+    SetBorderColor 255 45 45 255
+    SetBackgroundColor 255 255 255 255
+    PlayAlertSound 6 300
+    PlayEffect Red
+    MinimapIcon 0 Red Star
+
+Show
+    BaseType == "Bloodstone of Sevira" "Perfect Jeweller's Orb" "Vaal Cultivation Orb" "Bloodvial of Sevira" "Incurable Hide" "Crystallised Corruption" "Vaal Blacksmith's Infuser" "Architect's Orb" "Kamasa's Orb of Sacrifice" "The Runefather's Alloy" "Bloodvial of Eldra" "Preserved Collarbone" "Celestial Alloy" "Reaver Catalyst" "Core Destabiliser" "Perfect Orb of Augmentation"
+    SetFontSize 42
+    SetTextColor 26 18 0 255
+    SetBorderColor 217 164 65 255
+    SetBackgroundColor 217 164 65 255
+    PlayAlertSound 1 300
+    PlayEffect Yellow
+    MinimapIcon 1 Yellow Diamond
+
+Show
+    BaseType == "Orb of Annulment" "Vaal Armourer's Infuser" "Sovereign Alloy" "Transcendent Alloy" "Raw Bloodstone" "Perfect Regal Orb" "Sibilant Catalyst" "Preserved Cranium" "Void Flux" "Refined Necrotic Catalyst" "Greater Chaos Orb" "Refined Reaver Catalyst" "Perfect Orb of Transmutation" "Cryptic Key" "Refined Xoph's Catalyst" "Refined Esh's Catalyst" "Bloodvial of Rithva" "The Runebinder's Alloy" "Chilling Flux" "Refined Tul's Catalyst" "Blazing Flux" "Liquid Verisium" "Refined Sibilant Catalyst" "Refined Chayula's Catalyst" "Crackling Flux" "Yaomac's Orb of Sacrifice" "Xoph's Catalyst" "Sanguar Oil" "Kopec's Orb of Sacrifice" "Greater Exalted Orb" "Ancient Infuser" "Preserved Rib" "Orb of Chance" "Esh's Catalyst" "Chaos Orb" "Tul's Catalyst" "Gnawed Collarbone"
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 140 26 255
+    SetBackgroundColor 217 106 0 255
+    PlayAlertSound 2 300
+    PlayEffect Orange
+    MinimapIcon 1 Orange Diamond
+
+Show
+    BaseType == "Chayula's Catalyst" "Refined Carapace Catalyst" "Vermilion Gold" "Gnawed Rib" "Mystic Alloy" "Veridical Starlit Ore" "Gnawed Jawbone" "Necrotic Catalyst" "Simulacrum Splinter" "Prismatic Alloy" "Expansive Alloy" "Sanguar Resin" "Preserved Jawbone" "Refined Uul-Netol's Catalyst" "Skittering Catalyst" "Swift Alloy" "Flesh Catalyst" "Greater Jeweller's Orb" "Gemcutter's Prism" "Uul-Netol's Catalyst" "Greater Regal Orb" "Runic Alloy" "Adaptive Catalyst" "Glassblower's Bauble" "Armourer's Scrap" "Carapace Catalyst" "Vaal Orb" "Refined Flesh Catalyst" "Blacksmith's Whetstone"
+    SetFontSize 38
+    SetTextColor 16 26 0 255
+    SetBorderColor 198 217 0 255
+    SetBackgroundColor 157 179 0 255
+
+Show
+    BaseType == "Sanguar Thread" "Cyclonic Alloy" "Scarlet Hide" "Crimson Iron" "Greater Orb of Transmutation" "Orb of Alchemy" "Chance Shard" "Protective Alloy" "Artificer's Orb" "Arcanist's Etcher" "Artificer's Shard" "Regal Orb" "Exalted Orb" "Exceptional Verisium" "Greater Orb of Augmentation" "Vaal Siphoner" "Orb of Augmentation" "Orb of Transmutation" "Lesser Jeweller's Orb" "Regal Shard" "Verisium" "Scroll of Wisdom"
+    SetFontSize 34
+    SetTextColor 201 201 201 255
+    SetBorderColor 85 85 85 255
+    SetBackgroundColor 16 16 20 255
+
+# 177shop 物品过滤器 — 生成于 177shop.com
+# 严格程度: semi | 适用: Path of Exile 2 1.0 | 规则自上而下首个匹配生效
+
+Show
+    BaseType == "Mirror of Kalandra"
+    SetFontSize 45
+    SetTextColor 255 45 45 255
+    SetBorderColor 255 45 45 255
+    SetBackgroundColor 255 255 255 255
+    CustomAlertSound "177shop-mirror-zh.mp3" 300
+    PlayEffect Red
+    MinimapIcon 0 Red Star
+
+Show
+    BaseType == "Divine Orb"
+    SetFontSize 45
+    SetTextColor 255 45 45 255
+    SetBorderColor 255 45 45 255
+    SetBackgroundColor 255 255 255 255
+    CustomAlertSound "177shop-divine-zh.mp3" 300
+    PlayEffect Red
+    MinimapIcon 0 Red Star
+
+Show
+    BaseType == "Perfect Jeweller's Orb" "Orb of Annulment" "Fracturing Orb" "Hineko's Lock"
+    SetFontSize 45
+    SetTextColor 205 90 255 255
+    SetBorderColor 205 90 255 255
+    SetBackgroundColor 40 10 60 255
+    CustomAlertSound "177shop-top-currency-zh.mp3" 300
+    PlayEffect Purple
+    MinimapIcon 0 Purple Star
+
+Show
+    BaseType == "Exalted Orb"
+    SetFontSize 42
+    SetTextColor 255 185 0 255
+    SetBorderColor 255 185 0 255
+    SetBackgroundColor 10 10 14 255
+    CustomAlertSound "177shop-exalted-zh.mp3" 300
+    PlayEffect Yellow
+    MinimapIcon 1 Yellow Diamond
+
+Show
+    BaseType == "Chaos Orb"
+    SetFontSize 42
+    SetTextColor 255 185 0 255
+    SetBorderColor 255 185 0 255
+    SetBackgroundColor 10 10 14 255
+    CustomAlertSound "177shop-chaos-zh.mp3" 300
+    PlayEffect Yellow
+    MinimapIcon 1 Yellow Diamond
+
+Show
+    BaseType == "Regal Orb" "Vaal Orb" "Orb of Alchemy" "Artificer's Orb" "Gemcutter's Prism" "Greater Jeweller's Orb" "Exotic Coinage" "Orb of Chance"
+    SetFontSize 42
+    SetTextColor 255 185 0 255
+    SetBorderColor 255 185 0 255
+    SetBackgroundColor 10 10 14 255
+    CustomAlertSound "177shop-mid-currency-zh.mp3" 300
+    PlayEffect Yellow
+    MinimapIcon 1 Yellow Diamond
+
+Show
+    BaseType == "Orb of Augmentation" "Orb of Transmutation" "Armourer's Scrap" "Blacksmith's Whetstone" "Arcanist's Etcher" "Lesser Jeweller's Orb" "Regal Shard" "Chance Shard" "Artificer's Shard" "Transmutation Shard" "Scroll of Wisdom" "Glassblower's Bauble"
+    SetFontSize 36
+    SetTextColor 150 175 150 255
+    SetBorderColor 150 175 150 255
+    SetBackgroundColor 10 10 14 255
+
+Show
+    Class == "Currency" "Stackable Currency" "Quest Items" "Tablet" "Expedition Logbook"
+    SetFontSize 38
+    SetTextColor 255 185 0 255
+    SetBorderColor 255 185 0 255
+    SetBackgroundColor 10 10 14 255
+    CustomAlertSound "177shop-mid-currency-zh.mp3" 300
+
+Show
+    Rarity Unique
+    SetFontSize 45
+    SetTextColor 200 110 40 255
+    SetBorderColor 200 110 40 255
+    SetBackgroundColor 255 255 255 255
+    CustomAlertSound "177shop-unique-zh.mp3" 300
+    PlayEffect Brown
+    MinimapIcon 0 Brown Star
+
+Show
+    Class == "Socketable" "Augment"
+    SetFontSize 40
+    SetTextColor 70 235 120 255
+    SetBorderColor 70 235 120 255
+    SetBackgroundColor 10 10 14 255
+    CustomAlertSound "177shop-socketable-zh.mp3" 300
+    MinimapIcon 1 Green Diamond
+
+Show
+    BaseType == "Uncut Skill Gem" "Uncut Spirit Gem" "Uncut Support Gem"
+    ItemLevel >= 18
+    SetFontSize 40
+    SetTextColor 0 225 225 255
+    SetBorderColor 0 225 225 255
+    SetBackgroundColor 10 10 14 255
+    CustomAlertSound "177shop-gem-zh.mp3" 300
+    MinimapIcon 2 Cyan Circle
+
+Show
+    Class == "Waystones"
+    WaystoneTier >= 11
+    SetFontSize 42
+    SetTextColor 90 190 255 255
+    SetBorderColor 90 190 255 255
+    SetBackgroundColor 10 10 14 255
+    CustomAlertSound "177shop-waystone-zh.mp3" 300
+    PlayEffect Blue
+    MinimapIcon 1 Blue Square
+
+Show
+    Rarity Normal Magic Rare
+    Quality >= 15
+    SetFontSize 40
+    SetTextColor 70 235 120 255
+    SetBorderColor 70 235 120 255
+    SetBackgroundColor 10 10 14 255
+
+Show
+    Rarity Magic Rare
+    UnidentifiedItemTier >= 3
+    SetFontSize 42
+    SetTextColor 255 240 150 255
+    SetBorderColor 255 240 150 255
+    SetBackgroundColor 10 10 14 255
+    MinimapIcon 1 Pink Diamond
+
+Show
+    Class == "Crossbows" "Bows"
+    Rarity Rare
+    SetFontSize 42
+    SetTextColor 255 240 150 255
+    SetBorderColor 255 240 150 255
+    SetBackgroundColor 10 10 14 255
+    MinimapIcon 2 Yellow Diamond
+
+Show
+    Class == "Crossbows" "Bows"
+    Rarity Magic
+    SetFontSize 36
+    SetTextColor 130 165 255 255
+    SetBorderColor 130 165 255 255
+    SetBackgroundColor 10 10 14 255
+
+Hide
+    BaseType == "Gold"
+    StackSize < 100
+    AreaLevel >= 65
+    SetFontSize 18
+
+Show
+    Rarity Rare
+    SetFontSize 38
+    SetTextColor 255 240 150 255
+    SetBorderColor 255 240 150 255
+    SetBackgroundColor 10 10 14 255
+
+Hide
+    Rarity Normal
+    AreaLevel >= 65
+    SetFontSize 18
+
+Show
+    Rarity Magic
+    SetFontSize 34
+    SetTextColor 130 165 255 255
+    SetBorderColor 130 165 255 255
+    SetBackgroundColor 10 10 14 255
+
+Show
+    SetFontSize 32
