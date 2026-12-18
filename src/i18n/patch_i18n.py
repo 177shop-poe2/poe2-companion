@@ -24,6 +24,7 @@ READERS_EN = {
  'Parses level-up system messages; never sends /whois or touches chat.',
  '返回 (区域原文, 区域等级)，普通日志返回 (None, None)。':
  'Returns (zone text, area level); (None, None) for normal lines.',
+ 'OCR首次加载中（单线程小区域，仅在本机E盘运行）…': 'OCR loading first time (single-thread, local only)…',
 }
 READERS_TW = {
  '只读信息通道：Client.txt 追加读取 + 游戏窗口OCR。无注入、无内存访问、无游戏输入。':
@@ -31,6 +32,19 @@ READERS_TW = {
  '只读日志已连接｜升级与换图自动同步': '唯讀日誌已連接｜升級與換圖自動同步',
  '只读画面识别完成': '唯讀畫面辨識完成',
  '未找到可见的流放之路2游戏窗口': '未找到可見的流亡黯道2遊戲視窗',
+ '启动时只读最后一段日志，各取最近一次升级与换图，避免重放整份历史。':
+ '啟動時唯讀最後一段日誌，各取最近一次升級與換圖，避免重放整份歷史。',
+ '日志暂不可读：': '日誌暫不可讀：',
+ '未找到 Client.txt；仅使用OCR（设置里点「自动查找」可重试）':
+ '未找到 Client.txt；僅使用OCR（設定裡點「自動尋找」可重試）',
+ '本次画面未读到等级或已知区域；日志仍会自动同步升级与换图':
+ '本次畫面未讀到等級或已知區域；日誌仍會自動同步升級與換圖',
+ 'OCR失败：': 'OCR失敗：',
+ '解析游戏自动写出的升级系统消息；不发送/whois，也不操作聊天框。':
+ '解析遊戲自動寫出的升級系統訊息；不發送/whois，也不操作聊天框。',
+ '返回 (区域原文, 区域等级)，普通日志返回 (None, None)。':
+ '回傳 (區域原文, 區域等級)，普通日誌回傳 (None, None)。',
+ 'OCR首次加载中（单线程小区域，仅在本机E盘运行）…': 'OCR首次載入中（單執行緒小區域，僅在本機執行）…',
 }
 
 # patch_v291 注入文案(不在模块常量清单里)
@@ -87,6 +101,8 @@ def _detect_client_lang():
                    _Path(_drive + '\\Program Files (x86)\\Grinding Gear Games\\Path of Exile 2\\logs\\Client.txt'),
                    _Path(_drive + '\\Grinding Gear Games\\Path of Exile 2\\logs\\Client.txt'),
                    _Path(_drive + '\\Program Files (x86)\\Steam\\steamapps\\common\\Path of Exile 2\\logs\\Client.txt')]
+    _cands = sorted({str(_p): _p for _p in _cands}.values(),
+                    key=lambda _p: _p.stat().st_mtime if _p.is_file() else 0, reverse=True)
     for _p in _cands:
         try:
             if not _p.is_file():
@@ -98,17 +114,21 @@ def _detect_client_lang():
                 _text = _f.read().decode('utf-8', 'ignore')
         except Exception:
             continue
-        _en = _text.count('is now level') + _text.count('You have entered')
-        _tw = _text.count('現在等級為') + _text.count('目前等級為') + _text.count('進入') + _text.count('已升至')
-        _zh = _text.count('现在等级为') + _text.count('目前等级为') + _text.count('进入') + _text.count('升到了')
+        _sys = '\n'.join(_l for _l in _text.splitlines() if '[INFO Client' in _l)
+        _en = _sys.count('is now level') + _sys.count('You have entered')
+        _tw = sum(_sys.count(_k) for _k in ('現在等級為','目前等級為','進入','現在是'))
+        _zh = sum(_sys.count(_k) for _k in ('现在等级为','目前等级为','进入','升到了','已升到','现在是'))
         _best = max((_en, 'en'), (_tw, 'tw'), (_zh, 'zh'))
         if _best[0] > 0:
             return _best[1]
     return None
 try:
-    _LANG = _LANG_FILE.read_text(encoding='utf-8').strip()
-    _LANG_MANUAL = _LANG in ('zh', 'en', 'tw')
+    _saved = _LANG_FILE.read_text(encoding='utf-8').strip()
 except Exception:
+    _saved = ''
+if _saved in ('zh', 'en', 'tw'):
+    _LANG, _LANG_MANUAL = _saved, True
+else:
     _LANG = _os.environ.get('POE2COMPANION_LANG') or _detect_client_lang() or 'zh'
     _LANG_MANUAL = False
 _DICT = _I18N_DICTS.get(_LANG, {})
@@ -152,15 +172,15 @@ try:
             _lay = _H(_bar)
             _lay.setContentsMargins(10, 8, 10, 8)
             _lay.setSpacing(8)
-            _title = _L('🌐 Language')
+            _title = _L('🌐')
             _title.setStyleSheet('font-size:14px;font-weight:bold;color:#9fd3b4;')
             _lay.addWidget(_title)
             _cur = _LANG if _LANG_MANUAL else 'auto'
-            for _code, _name in (('auto', '自动/Auto'), ('zh', '简体中文'), ('en', 'English'), ('tw', '繁體中文')):
+            for _code, _name in (('auto', 'Auto'), ('zh', '简体'), ('en', 'EN'), ('tw', '繁體')):
                 _btn = _B(('● ' if _code == _cur else '') + _name)
                 _btn.setMinimumHeight(36)
                 _btn.setStyleSheet(
-                    'font-size:15px;font-weight:bold;border-radius:8px;padding:6px 14px;'
+                    'font-size:14px;font-weight:bold;border-radius:8px;padding:6px 4px;'
                     + ('background:#2e5a44;color:#ffffff;border:2px solid #9fd3b4;'
                        if _code == _cur else
                        'background:#1e2620;color:#e4e8e2;border:2px solid #7fb69a;'))
@@ -172,7 +192,7 @@ try:
                             else:
                                 _LANG_FILE.write_text(c, encoding='utf-8')
                         except Exception:
-                            pass
+                            return
                         import subprocess as _sp, sys as _sys
                         try:
                             _sp.Popen([_sys.executable] + _sys.argv[1:])
