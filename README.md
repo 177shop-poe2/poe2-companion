@@ -13,6 +13,12 @@
 Windows 绿色版开荒助手，解压即用，不用安装。
 
 ### 下载与使用
+### 下载方式（任选其一）
+1. **GitHub Release 直链**：[PoE2Companion_2.9.6_Windows_x64.zip](https://github.com/177shop-poe2/poe2-companion/releases/download/v2.9.6-preview/PoE2Companion_2.9.6_Windows_x64.zip)（点开直接下载）
+2. **GitHub Release 页面**：[v2.9.6-preview](https://github.com/177shop-poe2/poe2-companion/releases/tag/v2.9.6-preview) · [全部版本](https://github.com/177shop-poe2/poe2-companion/releases)
+3. **网站工具页**：[177shop.com 工具页](https://177shop.com/poe2-tools.html)（开荒助手主推入口，跳 GitHub 下载）
+4. **离线包**：上面的 zip 本身就是绿色离线包，解压即用不用联网；过滤器离线版在 [releases/filter-v2](https://github.com/177shop-poe2/poe2-companion/tree/main/releases/filter-v2)（exe 版与离线 HTML 版）
+
 1. 下载 `PoE2Companion_2.9.6_Windows_x64.zip`，完整解压，不要在压缩包内直接运行，不要只把 exe 拖走（exe 必须和 `_internal` 文件夹在一起）。
 2. 运行 `流放之路2开荒助手.exe`。
 3. 自动查找 Client.txt（Steam 国际服 / 国服 / 台服），升级、换图自动同步等级与地图；没找到时在设置里手动选择。OCR 为兜底识别。
@@ -42,6 +48,12 @@ Windows 绿色版开荒助手，解压即用，不用安装。
 A portable Windows leveling companion for Path of Exile 2. Unzip and run, no installation.
 
 ### Download and use
+### Download options (pick any)
+1. **GitHub Release direct link**: [PoE2Companion_2.9.6_Windows_x64.zip](https://github.com/177shop-poe2/poe2-companion/releases/download/v2.9.6-preview/PoE2Companion_2.9.6_Windows_x64.zip)
+2. **GitHub Release page**: [v2.9.6-preview](https://github.com/177shop-poe2/poe2-companion/releases/tag/v2.9.6-preview) · [All releases](https://github.com/177shop-poe2/poe2-companion/releases)
+3. **Website tools page**: [177shop.com Tools](https://177shop.com/en/poe2-tools.html) (featured companion entry, links to GitHub)
+4. **Offline pack**: the zip above is a portable offline pack, unzip and run with no network needed; offline loot filter versions are in [releases/filter-v2](https://github.com/177shop-poe2/poe2-companion/tree/main/releases/filter-v2) (exe and offline HTML)
+
 1. Download `PoE2Companion_2.9.6_Windows_x64.zip` from the [v2.9.6 Release](https://github.com/177shop-poe2/poe2-companion/releases/tag/v2.9.6-preview) and extract it fully. Do not run it inside the zip and do not move the exe alone (it must stay with the `_internal` folder).
 2. Run the exe.
 3. It auto-finds Client.txt (international / China / Taiwan clients) and syncs level and zone on level-up and zone change. Pick the file manually in settings if not found. OCR is a fallback.
@@ -71,6 +83,12 @@ Website: [177shop.com](https://177shop.com/en/). Unofficial fan tool, not affili
 Windows 免安裝版開荒助手，解壓即可使用，不用安裝。台服《流亡黯道2》與國際服繁體介面皆可。
 
 ### 下載與使用
+### 下載方式（任選其一）
+1. **GitHub Release 直鏈**：[PoE2Companion_2.9.6_Windows_x64.zip](https://github.com/177shop-poe2/poe2-companion/releases/download/v2.9.6-preview/PoE2Companion_2.9.6_Windows_x64.zip)（點開直接下載）
+2. **GitHub Release 頁面**：[v2.9.6-preview](https://github.com/177shop-poe2/poe2-companion/releases/tag/v2.9.6-preview) · [全部版本](https://github.com/177shop-poe2/poe2-companion/releases)
+3. **網站工具頁**：[177shop.com 工具頁](https://177shop.com/zh-tw/poe2-tools.html)（開荒助手主推入口，跳 GitHub 下載）
+4. **離線包**：上面的 zip 本身就是免安裝離線包，解壓即用不用連網；過濾器離線版在 [releases/filter-v2](https://github.com/177shop-poe2/poe2-companion/tree/main/releases/filter-v2)（exe 版與離線 HTML 版）
+
 1. 下載 `PoE2Companion_2.9.6_Windows_x64.zip`，完整解壓，不要在壓縮包內直接執行，不要只把 exe 拖走（exe 必須和 `_internal` 資料夾在一起）。
 2. 執行 exe。
 3. 自動尋找 Client.txt（台服 / 國際服 / 國服），升級、換圖自動同步等級與地圖；找不到時在設定裡手動選擇。OCR 為備援辨識。
