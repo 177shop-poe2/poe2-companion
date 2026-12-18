@@ -145,21 +145,22 @@ def _build_ui_v291(self):
         self.reward_layout.setSpacing(10)
         self.reward_title.setStyleSheet(
             'color:#e9d9ae;font-size:18px;font-weight:600;background:transparent;')
-        # 读取等级卡压缩, 空间让给必拿区
+        # 自动读取角色区大幅压缩: 只留状态/目标/下一步紧凑行, 说明行隐藏
         self.level_label.setStyleSheet(
-            'color:#f2eee0;font-size:20px;font-weight:600;background:transparent;')
+            'color:#f2eee0;font-size:18px;font-weight:600;background:transparent;')
+        self.badge_label.setStyleSheet(
+            'color:#e9d9ae;font-size:11px;font-weight:600;background:transparent;')
         self.recommend_title.setStyleSheet(
-            'color:#efe6cc;font-size:16px;font-weight:600;background:transparent;')
-        self.recommend_detail.setStyleSheet(
-            'color:#c9cec2;font-size:12px;font-weight:400;background:transparent;')
+            'color:#efe6cc;font-size:14px;font-weight:600;background:transparent;')
+        self.recommend_detail.hide()
         self.target_label.setStyleSheet(
             'color:#d9b878;font-size:11px;font-weight:600;background:transparent;')
         self.next_label.setStyleSheet(
             'color:#a9c4b2;font-size:11px;font-weight:400;background:transparent;')
         _card = self.recommend_title.parentWidget()
         if _card is not None and _card.layout() is not None:
-            _card.layout().setContentsMargins(12, 8, 12, 8)
-            _card.layout().setSpacing(3)
+            _card.layout().setContentsMargins(10, 6, 10, 6)
+            _card.layout().setSpacing(2)
         self.reward_count.setStyleSheet(
             'color:#a9b0a4;font-size:12px;font-weight:400;background:transparent;')
 
@@ -192,7 +193,231 @@ def _build_ui_v291(self):
             _bcard.layout().setSpacing(3)
     except Exception:
         pass
+    _restore_geometry(self)
+    _start_snap_watch(self)
 MainWindow._build_ui = _build_ui_v291
+
+# ---- v2.9.1 窗口尺寸持久化 + 自动吸附 ----
+# 缩回根因: 原版 __init__ 写死 resize(450,790) 且从不保存几何;
+# _apply_top_flag 的 setWindowFlags+show 在 Windows 还会重置几何。
+def _clamp_geom(x, y, w, h):
+    try:
+        scr = QApplication.primaryScreen()
+        av = scr.availableGeometry() if scr else None
+        if av is not None:
+            w = max(390, min(int(w), av.width()))
+            h = max(560, min(int(h), av.height()))
+            x = max(av.x() - w + 80, min(int(x), av.x() + av.width() - 80))
+            y = max(av.y(), min(int(y), av.y() + av.height() - 60))
+    except Exception:
+        pass
+    return int(x), int(y), int(w), int(h)
+
+def _save_geometry(win, key):
+    try:
+        if getattr(win, '_geom_restoring', False):
+            return
+        g = win.geometry()
+        win.store.data[key] = [g.x(), g.y(), g.width(), g.height()]
+        win.store.save()
+    except Exception:
+        pass
+
+def _schedule_save(win, key):
+    try:
+        t = getattr(win, '_geom_timer', None)
+        if t is None:
+            t = QTimer(win)
+            t.setSingleShot(True)
+            t.timeout.connect(lambda: _save_geometry(win, key))
+            win._geom_timer = t
+        t.start(600)
+    except Exception:
+        pass
+
+def _restore_geometry(win, key='window_geometry'):
+    try:
+        saved = win.store.data.get(key)
+        if isinstance(saved, (list, tuple)) and len(saved) == 4:
+            x, y, w, h = _clamp_geom(*saved)
+            win._geom_restoring = True
+            win.resize(w, h)
+            win.move(x, y)
+            win._geom_restoring = False
+            # setWindowFlags+show 后几何可能被系统重置, 显示后再补一次
+            QTimer.singleShot(350, lambda: _restore_geometry_once(win, key))
+    except Exception:
+        pass
+
+def _restore_geometry_once(win, key):
+    try:
+        saved = win.store.data.get(key)
+        if isinstance(saved, (list, tuple)) and len(saved) == 4:
+            x, y, w, h = _clamp_geom(*saved)
+            if (win.width(), win.height()) != (w, h):
+                win._geom_restoring = True
+                win.resize(w, h)
+                win.move(x, y)
+                win._geom_restoring = False
+    except Exception:
+        pass
+
+_orig_resize = MainWindow.resizeEvent if hasattr(MainWindow, 'resizeEvent') else None
+def _mw_resize(self, event):
+    if _orig_resize is not None:
+        _orig_resize(self, event)
+    else:
+        QMainWindow.resizeEvent(self, event)
+    _schedule_save(self, 'window_geometry')
+MainWindow.resizeEvent = _mw_resize
+
+_orig_move = MainWindow.moveEvent if hasattr(MainWindow, 'moveEvent') else None
+def _mw_move(self, event):
+    if _orig_move is not None:
+        _orig_move(self, event)
+    else:
+        QMainWindow.moveEvent(self, event)
+    if not getattr(self, '_snap_applying', False):
+        _schedule_save(self, 'window_geometry')
+MainWindow.moveEvent = _mw_move
+
+_orig_top = MainWindow._apply_top_flag
+def _top_v291(self):
+    _save_geometry(self, 'window_geometry')
+    _orig_top(self)
+    _restore_geometry(self)
+MainWindow._apply_top_flag = _top_v291
+
+_orig_close = MainWindow.closeEvent
+def _close_v291(self, event):
+    _save_geometry(self, 'window_geometry')
+    _orig_close(self, event)
+MainWindow.closeEvent = _close_v291
+
+# 清单弹窗尺寸同样记住
+_orig_check_init = ChecklistDialog.__init__
+def _check_init_v291(self, store, parent=None):
+    _orig_check_init(self, store, parent)
+    _restore_geometry(self, 'checklist_geometry')
+ChecklistDialog.__init__ = _check_init_v291
+def _check_resize(self, event):
+    QDialog.resizeEvent(self, event)
+    _schedule_save(self, 'checklist_geometry')
+ChecklistDialog.resizeEvent = _check_resize
+
+def _find_game_rect():
+    # 仅用 Win32 枚举窗口标题/矩形找游戏窗口, 不注入、不读内存
+    try:
+        import ctypes
+        from ctypes import wintypes
+        user32 = ctypes.windll.user32
+        found = []
+        @ctypes.WINFUNCTYPE(ctypes.c_bool, wintypes.HWND, wintypes.LPARAM)
+        def _cb(hwnd, _lp):
+            if not user32.IsWindowVisible(hwnd):
+                return True
+            n = user32.GetWindowTextLengthW(hwnd)
+            if n <= 0:
+                return True
+            buf = ctypes.create_unicode_buffer(n + 1)
+            user32.GetWindowTextW(hwnd, buf, n + 1)
+            if 'Path of Exile' in buf.value:
+                r = wintypes.RECT()
+                if user32.GetWindowRect(hwnd, ctypes.byref(r)):
+                    found.append((r.left, r.top, r.right - r.left, r.bottom - r.top))
+            return True
+        user32.EnumWindows(_cb, 0)
+        # 取面积最大的匹配窗口(游戏主窗口)
+        return max(found, key=lambda r: r[2] * r[3]) if found else None
+    except Exception:
+        return None
+
+def _apply_snap(win):
+    try:
+        if not win.store.data.get('snap_mode'):
+            return
+        scr = QApplication.primaryScreen()
+        av = scr.availableGeometry() if scr else None
+        if av is None:
+            return
+        w, h = win.width(), win.height()
+        game = _find_game_rect()
+        side = win.store.data.get('snap_side', 'right')
+        if game:
+            gx, gy, gw, gh = game
+            if side == 'right' and gx + gw + w <= av.x() + av.width():
+                x, y = gx + gw, gy
+            elif gx - w >= av.x():
+                x, y = gx - w, gy
+            elif gx + gw + w <= av.x() + av.width():
+                x, y = gx + gw, gy
+            else:
+                # 游戏占满屏宽: 贴屏幕右缘叠放, 靠置顶可选
+                x, y = av.x() + av.width() - w, av.y()
+        else:
+            # 没找到游戏窗口: 贴屏幕右缘停靠
+            x = av.x() + av.width() - w if side == 'right' else av.x()
+            y = av.y()
+        x, y, w2, h2 = _clamp_geom(x, y, w, h)
+        if (win.x(), win.y()) != (x, y):
+            win._snap_applying = True
+            win.move(x, y)
+            win._snap_applying = False
+            win.store.data['snap_pos'] = [x, y]
+            win.store.save()
+        win._last_game_rect = game
+    except Exception:
+        pass
+
+def _start_snap_watch(win):
+    try:
+        if getattr(win, '_snap_timer', None) is not None:
+            return
+        t = QTimer(win)
+        t.setInterval(2000)
+        def _tick():
+            if win.store.data.get('snap_mode'):
+                game = _find_game_rect()
+                if game != getattr(win, '_last_game_rect', None):
+                    _apply_snap(win)
+        t.timeout.connect(_tick)
+        t.start()
+        win._snap_timer = t
+        QTimer.singleShot(400, lambda: _apply_snap(win))
+    except Exception:
+        pass
+MainWindow._apply_snap = _apply_snap
+
+# 设置里加吸附开关
+_orig_settings_init = SettingsDialog.__init__
+def _settings_init_v291(self, store, diagnostics, parent=None):
+    _orig_settings_init(self, store, diagnostics, parent)
+    try:
+        self._snap_check = QCheckBox('自动吸附窗口：贴到游戏窗口旁边（找不到游戏时贴屏幕右缘）')
+        self._snap_check.setChecked(bool(store.data.get('snap_mode')))
+        lay = self.layout()
+        if lay is not None:
+            lay.insertWidget(max(0, lay.count() - 1), self._snap_check)
+    except Exception:
+        pass
+SettingsDialog.__init__ = _settings_init_v291
+
+_orig_settings_apply = SettingsDialog.apply
+def _settings_apply_v291(self):
+    try:
+        if hasattr(self, '_snap_check'):
+            self.store.data['snap_mode'] = bool(self._snap_check.isChecked())
+    except Exception:
+        pass
+    _orig_settings_apply(self)
+    try:
+        self.store.save()
+        parent = self.parent()
+        if parent is not None and hasattr(parent, '_apply_snap'):
+            parent._apply_snap()
+    except Exception:
+        pass
+SettingsDialog.apply = _settings_apply_v291
 '''
 
 
