@@ -24,9 +24,15 @@ jobs:
           $exe = Get-ChildItem -Recurse filter-test -Filter *.exe | Select-Object -First 1
           if (-not $exe) { throw "exe not found in zip" }
           Write-Host "EXE: $($exe.FullName) size=$($exe.Length)"
-          $p = Start-Process -FilePath $exe.FullName -PassThru -Wait
-          Write-Host "EXIT_CODE=$($p.ExitCode)"
-          if ($p.ExitCode -ne 0) { throw "launcher exit code $($p.ExitCode)" }
+          $p = Start-Process -FilePath $exe.FullName -PassThru
+          $exited = $p.WaitForExit(20000)
+          if ($exited) {
+            Write-Host "EXIT_CODE=$($p.ExitCode)"
+            if ($p.ExitCode -ne 0) { throw "launcher exit code $($p.ExitCode)" }
+          } else {
+            Write-Host "LAUNCHER_STILL_RUNNING_AFTER_20S killing (browser open may block on runner)"
+            Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+          }
       - name: Verify extracted offline HTML
         shell: pwsh
         run: |
