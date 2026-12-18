@@ -4405,7 +4405,608 @@ input[type="search"], input#q { box-sizing: border-box; max-width: 100%; }
    177shop.com 手机端适配层（Fun Portal / theme1488 直转静态站）
    --------------------------------------------------------------------------
    用法：在每页现有 CSS 之后追加一行
+     简体根目录页：<style>/* responsive.css inlined for offline single file */
+/* ==========================================================================
+   177shop.com 手机端适配层（Fun Portal / theme1488 直转静态站）
+   --------------------------------------------------------------------------
+   用法：在每页现有 CSS 之后追加一行
      简体根目录页：<link rel="stylesheet" type="text/css" media="all" href="css/responsive.css" />
+     /zh-tw/ 与 /en/ 页：href="../css/responsive.css"
+   原则：
+   1) 本文件所有规则都包在 max-width 媒体查询里，>980px 一条不生效，
+      桌面端与原版逐像素一致；不改 style.css / grid.css / content.css 本体。
+   2) 不改原版配色、渐变、字体，只改宽度、浮动、堆叠、字号下限。
+   3) 纯 CSS，无 JS 依赖，无外部资源。
+   断点：980px（平板/小笔记本：多栏改单列）、640px（大手机：导航与表格处理）、
+         400px（小屏手机：字号与间距收紧）。
+   ========================================================================== */
+
+/* ============================ ≤980px ==================================== */
+@media (max-width: 980px) {
+
+	/* --- 全局：解除 960px 最小宽度（style.css 第44行 html,body 与
+	       grid.css 第18行 body 的 min-width；content.css 旧折叠只覆盖了 body，
+	       html 仍为 960px，是整页横滚的主因，这里两个都解除） --- */
+	html, body { min-width: 0 !important; }
+	body { overflow-x: hidden; }
+	*, *::before, *::after { box-sizing: border-box; }
+
+	/* --- 容器：960px 定宽改 fluid，两侧留白 --- */
+	.container_12 {
+		width: auto;
+		max-width: 960px;
+		margin-left: auto;
+		margin-right: auto;
+		padding-left: 12px;
+		padding-right: 12px;
+	}
+
+	/* --- 960 栅格：全部栏改为整行单列堆叠 --- */
+	.container_12 .grid_1, .container_12 .grid_2, .container_12 .grid_3,
+	.container_12 .grid_4, .container_12 .grid_5, .container_12 .grid_6,
+	.container_12 .grid_7, .container_12 .grid_8, .container_12 .grid_9,
+	.container_12 .grid_10, .container_12 .grid_11, .container_12 .grid_12 {
+		display: block;
+		float: none;
+		width: auto;
+		margin-left: 0;
+		margin-right: 0;
+	}
+	/* prefix/suffix 的 80~880px 左右 padding 全部清零，否则单列也会溢出 */
+	.container_12 [class*="prefix_"], .container_12 [class*="suffix_"] {
+		padding-left: 0;
+		padding-right: 0;
+	}
+	/* push/pull 的相对位移清零 */
+	.container_12 [class*="push_"], .container_12 [class*="pull_"] {
+		left: auto;
+	}
+
+	/* --- 顶栏：语言切换与版本号不再浮动挤压，整行排列 --- */
+	#top-header { padding: 8px 0; }
+	#top-header .lang-switch, #top-header .top-ver {
+		float: none;
+		display: block;
+		margin-right: 0;
+		padding-right: 0;
+		border-right: none;
+		line-height: 1.7;
+	}
+
+	/* --- 页眉：188px 定高改自适应；logo 与右侧挂件改静态流式 --- */
+	#header { height: auto; padding: 20px 0 14px 0; }
+	.logo { position: relative; left: 0; top: 0; }
+	.logo h1, .logo h2 { font-size: 44px; }
+	.logo .tagline { text-align: left; font-size: 11px; padding-right: 0; }
+	#widget-header { position: relative; right: auto; top: 0; margin-top: 12px; }
+	.banner-holder img { max-width: 100%; height: auto; }
+
+	/* --- 主导航：108px 定高取消，整条菜单允许换行成两行；
+	       每个菜单项文字 nowrap，绝不逐字换行 --- */
+	nav.primary .sf-menu {
+		height: auto;
+		display: flex;
+		flex-wrap: wrap;
+	}
+	nav.primary .sf-menu > li {
+		float: none;
+		display: block;
+		width: auto;
+	}
+	nav.primary .sf-menu > li > a,
+	nav.primary .sf-menu > li:first-child > a {
+		width: auto;
+		white-space: nowrap;
+		line-height: 1.3;
+		font-size: 18px;
+		padding: 14px 14px;
+		display: block;
+	}
+	/* 下拉子菜单在窄屏改静态展开，避免绝对定位飞出屏幕 */
+	.sf-menu ul, .sf-menu .sub-menu {
+		position: static;
+		width: auto;
+	}
+	.sf-menu li li { float: none; width: auto; }
+
+	/* --- 首页 showcase：940x386 定宽定高改 fluid（JS 会写内联宽高，需 !important） --- */
+	#showcase, .showcase { width: 100% !important; height: auto !important; }
+	.showcase-load, .showcase-content-container { height: auto !important; }
+	.showcase-content { position: relative; width: 100%; }
+	.showcase-content img { width: 100%; height: auto; display: block; }
+	.showcase-thumbnail-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+	/* --- 内容区/侧栏：靠栅格覆盖已成单列，这里补浮动残留 --- */
+	#content.left { float: none !important; }
+	.primary_content_wrap { padding-bottom: 10px; }
+
+	/* --- 首页等高栏目框：移动端取消等高，改自然高度，按钮不再贴底对齐 --- */
+	.eq-row { flex-direction: column; }
+	.eq-row > .grid_4, .eq-row > .grid_8 { display: block; }
+	.eq-row > .grid_4 > *, .eq-row > .grid_8 > * { display: block; }
+	.eq-row .widget-area { display: block; }
+	.eq-row .button-holder { margin-top: 12px; }
+
+	/* --- 职业卡片网格：两列改单列（与 content.css 旧折叠同向，加固） --- */
+	.class-grid { grid-template-columns: 1fr; gap: 14px; }
+
+	/* --- 数据条：四格改两格 --- */
+	.stats-list li { width: 50%; }
+
+	/* --- 图库/评分块：283/478/206px 等定宽图块改 fluid，评分条改静态 --- */
+	#gallery .frame, #gallery .featured-thumbnail,
+	#gallery.four_columns .frame, #gallery.four_columns .featured-thumbnail {
+		width: auto;
+		height: auto;
+	}
+	#gallery img, .featured-thumbnail img,
+	.post_list li .thumb img { max-width: 100%; height: auto; }
+	#gallery .ratings-holder, #gallery.four_columns .ratings-holder,
+	.post_list li .ratings-holder { position: static; width: auto; }
+
+	/* --- 文章配图与正文媒体：一律不超出容器 --- */
+	img, iframe, video, embed, object { max-width: 100%; }
+	img { height: auto; }
+	.featured-thumbnail { height: auto; }
+	.post-meta { position: static; }
+	.post-content { overflow-wrap: break-word; }
+
+	/* --- 表格：未包 .table-scroll 的裸表格整表横向滚动（只在自身内滚）；
+	       已包 .table-scroll 的保持容器滚动 --- */
+	.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+	.post-content table { font-size: 14px; }
+
+	/* --- 页脚：导航与版权区整行 --- */
+	nav.footer { float: none; margin-bottom: 10px; overflow: hidden; }
+	#copyright { text-align: left; line-height: 1.9; }
+
+	/* --- prettyPhoto 灯箱：不超出视口 --- */
+	div.pp_pic_holder { max-width: 94vw; }
+	div.pp_pic_holder .pp_content { width: auto !important; }
+	div.pp_pic_holder img { max-width: 100%; height: auto; }
+}
+
+/* ============================ ≤640px ==================================== */
+@media (max-width: 640px) {
+
+	/* 正文可读下限：正文/表格/面板文字不小于 14px，行高放宽 */
+	body { font-size: 16px; }
+	#main { font-size: 14px; line-height: 1.65; }
+	.post-content p, .post-content li,
+	.panel p, .panel li,
+	.widget-area p, .widget-area li { font-size: 14px; line-height: 1.7; }
+	.post-content table { font-size: 14px; }
+
+	/* 标题阶梯收紧，避免大标题撑爆小屏 */
+	.logo h1, .logo h2 { font-size: 36px; }
+	h1 { font-size: 26px; line-height: 1.3; }
+	h2 { font-size: 21px; line-height: 1.35; }
+	h3 { font-size: 18px; line-height: 1.4; }
+
+	/* 导航再收一档：字号 15px、内边距减小，仍整词不换行 */
+	nav.primary .sf-menu > li > a,
+	nav.primary .sf-menu > li:first-child > a {
+		font-size: 15px;
+		padding: 11px 10px;
+	}
+
+	/* 裸表格改为块级滚动容器：整页不横滚，只有表格自己滚 */
+	.post-content table {
+		display: block;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+	.table-scroll table { display: table; } /* 已有滚动容器时表格保持表格布局 */
+
+	/* showcase 左右箭头在小屏易误触且占位，隐藏（缩略图条仍可横滑切换） */
+	.showcase-arrow-previous, .showcase-arrow-next { display: none; }
+
+	/* 栏目盒与面板内边距收紧 */
+	.widget-area, .panel { padding-left: 14px; padding-right: 14px; }
+
+	/* 表单控件：占满一行；输入框 16px 防 iOS 聚焦自动放大 */
+	input, textarea, select { max-width: 100%; }
+	input[type="text"], input[type="number"], input[type="search"],
+	input[type="email"], textarea, select { font-size: 16px; }
+
+	/* 工具页（tool.css）：输入框同样升到 16px，面板边距收紧 */
+	#tool-app .panel { padding: 16px 13px; }
+	#tool-app select, #tool-app input[type="number"],
+	#tool-app input[type="text"] { font-size: 16px; }
+	#tool-app h1 { font-size: 24px; }
+	#tool-app .result { font-size: 18px; }
+	#tool-app .compare { font-size: 16px; }
+
+	/* 按钮行允许换行，不挤出屏幕 */
+	.actions, .button-holder { flex-wrap: wrap; }
+	.btn, .button { white-space: nowrap; }
+}
+
+/* ============================ ≤400px ==================================== */
+@media (max-width: 400px) {
+
+	.container_12 { padding-left: 8px; padding-right: 8px; }
+
+	.logo h1, .logo h2 { font-size: 29px; }
+	h1 { font-size: 23px; }
+	h2 { font-size: 19px; }
+
+	/* 导航最小档：14px、紧凑内边距，仍不逐字换行 */
+	nav.primary .sf-menu > li > a,
+	nav.primary .sf-menu > li:first-child > a {
+		font-size: 14px;
+		padding: 9px 8px;
+	}
+
+	/* 数据条改单列，避免两格挤压数字 */
+	.stats-list li { width: 100%; }
+
+	/* 顶栏文字允许自然换行，不溢出 */
+	#top-header .lang-switch, #top-header .top-ver {
+		white-space: normal;
+		overflow-wrap: break-word;
+	}
+
+	/* 工具页复选清单与武器卡内边距再收一档 */
+	#tool-app .wrap { padding-left: 10px; padding-right: 10px; }
+	#tool-app .check-tools { padding: 10px; }
+}
+
+/* ==========================================================================
+   2026-12-12 手机端真自适应修复（用户反馈：轮播主图黑块、页头/导航/页脚异常）
+   成因：#slider-wrapper 定宽 940/定高 386 未被适配层覆盖；插件内联
+   940x386 绝对定位 + 容器 height:auto 塌陷为 0，缩略图条 absolute
+   bottom 飘到页头上，主图只露左上角暗部 → 整块黑。
+   修法：≤980 全流式——宽度 100%、高度 aspect-ratio 按比例、
+   缩略图条改静态横滑条、顶栏/导航/页脚 flex 换行。
+   轮播 JS 初始化同步按屏宽传 content_width/height（见首页脚本）。
+   本块全部在 max-width 媒体查询内，桌面端零变化。
+   ========================================================================== */
+@media (max-width: 980px) {
+
+	/* --- 轮播：外框流式满宽，高度按 940:386 比例自适应 --- */
+	#slider-wrapper {
+		width: 100%;
+		height: auto;
+		margin: 0 auto 16px auto;
+	}
+	#slider-wrapper .container_12 {
+		max-width: none;
+		padding-left: 0;
+		padding-right: 0;
+	}
+	#slider-wrapper .grid_12 { width: auto; }
+	#showcase, .showcase {
+		width: 100% !important;
+		height: auto !important;
+	}
+	.showcase-load {
+		height: auto;
+		aspect-ratio: 940 / 386;
+	}
+	.showcase-content-container {
+		width: 100% !important;
+		height: auto !important;
+		aspect-ratio: 940 / 386;
+	}
+	.showcase-content {
+		width: 100% !important;
+		height: 100% !important;
+	}
+	.showcase-content-wrapper {
+		width: 100% !important;
+		height: 100% !important;
+	}
+	.showcase-content img {
+		width: 100% !important;
+		height: 100% !important;
+		object-fit: cover;
+		display: block;
+	}
+
+	/* --- 缩略图条：不再 absolute 悬浮压图，改图下静态横滑条 --- */
+	.showcase-thumbnail-container {
+		position: static !important;
+		width: 100% !important;
+		overflow-x: auto !important;
+		overflow-y: hidden;
+		-webkit-overflow-scrolling: touch;
+		background: #10121a;
+	}
+	.showcase-thumbnail-restriction {
+		float: none !important;
+		width: auto !important;
+		overflow: visible !important;
+	}
+	.showcase-thumbnail-wrapper,
+	.showcase-thumbnail-wrapper-horizontal {
+		display: flex;
+		width: max-content;
+	}
+	.showcase-thumbnail-button-backward,
+	.showcase-thumbnail-button-forward { display: none !important; }
+	.showcase-thumbnail,
+	.showcase-thumbnail-wrapper-horizontal .showcase-thumbnail {
+		box-sizing: border-box;
+		width: 168px;
+		margin-right: 8px;
+		padding: 8px 8px 10px 8px;
+		flex: 0 0 auto;
+	}
+	.showcase-thumbnail .thumb-holder img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 114 / 66;
+		object-fit: cover;
+	}
+	.showcase-thumbnail-caption { font-size: 12px; line-height: 1.35; }
+
+	/* --- 顶栏：流式换行，语言切换与版本号不再浮动挤压/溢出 --- */
+	#top-header .grid_12 {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 2px 14px;
+	}
+	#top-header .lang-switch,
+	#top-header .top-ver {
+		float: none !important;
+		display: block;
+		margin: 0;
+	}
+	#top-header .lang-switch { order: 1; }
+	#top-header .top-ver { order: 2; margin-left: auto; }
+
+	/* --- 栏目框配图：取消 92px 定高裁切条，按比例显示 --- */
+	#first_content_area .latestpost .featured-thumbnail img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		max-height: 260px;
+		object-fit: cover;
+	}
+
+	/* --- 页脚：导航 flex 换行，版权区收紧不堆高 --- */
+	nav.footer ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 16px;
+	}
+	#copyright { padding: 16px 4px; }
+	#copyright .cp-lines { line-height: 1.75; }
+}
+
+@media (max-width: 640px) {
+
+	/* 顶栏迷你导航与主导航重复且定宽 532px 必溢出，窄屏隐藏；
+	   右侧装饰文字（版本号/177SHOP.COM）按既定规格隐藏 */
+	#top-header ul, #top-header .top-ver { display: none !important; }
+	#top-header .top-ver { display: none; }
+	#top-header { padding: 4px 0; }
+	#top-header .lang-switch a { padding: 10px 4px; }
+
+	/* 主导航：站名第一行（页眉）、完整导航第二行起整词换行，
+	   触控高度 ≥44px */
+	nav.primary .sf-menu > li > a,
+	nav.primary .sf-menu > li:first-child > a {
+		font-size: 15px;
+		padding: 13px 12px;
+		min-height: 44px;
+		box-sizing: border-box;
+	}
+
+	/* 页眉倒计时：四格流式均分，不溢出 */
+	.poe-cd-row { display: flex; gap: 6px; }
+	.poe-cd-cell { flex: 1 1 0; min-width: 0; }
+	#widget-header svg { max-width: 100%; height: auto; }
+}
+
+@media (max-width: 980px) {
+	.showcase-thumbnail .thumb-holder { width: 100%; }
+}
+@media (max-width: 400px) {
+	nav.primary .sf-menu > li > a,
+	nav.primary .sf-menu > li:first-child > a {
+		font-size: 14px;
+		padding: 12px 9px;
+	}
+	#copyright { padding: 14px 2px; font-size: 12px; }
+	nav.footer { margin-bottom: 8px; }
+}
+
+/* ===== 2026-12-12: homepage module edges one line at <=980 =====
+   Upper boxes were inset 10px (batch14 margin:0 10px) while feature/DPS
+   row stuck out 4px (batch17 margin:-4px): upper vs lower differed by
+   14px per side. Footer copyright was inset another 8-12px by nested
+   container padding. Zero both so lead/boxes/feature/footer share edges. */
+@media (max-width: 980px) {
+	#first_content_area .eq-row,
+	#first_content_area .eq-row.clearfix { margin-left: 0; margin-right: 0; }
+	.primary_content_wrap > #footer { margin-left: 0; margin-right: 0; }
+	.primary_content_wrap > #footer .container_12 { padding-left: 0; padding-right: 0; }
+}
+
+/* ===== 2026-12-12 batch25: mobile nav/footer even distribution (user) =====
+   Primary nav was flex-wrap with natural widths packed left (row 2 left
+   cluster + empty right). Equal flex cells: 6 across at 641-980,
+   3x2 at <=640. Footer 9 links 3x3 equal cells, copyright centred.
+   Top mini-nav duplicates primary nav; hide <=980 so lang switch
+   stays on one row right-aligned instead of dropping to row 2 left.
+   Desktop (>980) untouched. */
+@media (max-width: 980px) {
+	#top-header ul, #top-header .top-ver { display: none !important; }
+	#top-header .grid_12 { flex-wrap: nowrap; justify-content: flex-end; }
+	#top-header .lang-switch { margin-left: auto !important; }
+	nav.primary .sf-menu { display: flex; flex-wrap: wrap; height: auto; }
+	nav.primary .sf-menu > li { float: none; display: flex; flex: 1 1 0; min-width: 0; margin: 0 !important; width: auto; }
+	nav.primary .sf-menu > li > a,
+	nav.primary .sf-menu > li:first-child > a {
+		flex: 1 1 auto; display: flex; align-items: center; justify-content: center;
+		text-align: center; white-space: normal; min-height: 44px;
+		padding: 12px 4px; box-sizing: border-box; width: auto; margin: 0 !important;
+	}
+	nav.footer ul { display: flex; flex-wrap: wrap; gap: 0; padding: 0 !important; }
+	nav.footer ul li { flex: 1 1 33.333%; min-width: 0; margin: 0 !important; padding: 0 !important; display: flex; }
+	nav.footer ul li a {
+		flex: 1 1 auto; display: flex; align-items: center; justify-content: center;
+		text-align: center; min-height: 44px; padding: 12px 4px; box-sizing: border-box; margin: 0 !important;
+	}
+	#copyright { text-align: center; }
+}
+@media (max-width: 640px) {
+	nav.primary .sf-menu > li { flex-basis: 33.333%; }
+	/* 2026-12-13 restore nav ico (user: homepage nav used to have ico icons);
+	   batch25 hid them <=640, shrink instead of hiding so 3-col cells still fit */
+	nav.primary .sf-menu > li > a .ico { display: inline-block; width: 14px; height: 14px; margin-right: 4px; flex: none; }
+	nav.primary .sf-menu > li > a,
+	nav.primary .sf-menu > li:first-child > a { font-size: 14px; }
+}
+
+/* ===== 2026-12-12 batch27: footer nav even distribution (en/zh-tw fix) =====
+   Root cause: desktop nav.footer floated right with natural-width items;
+   long English labels left an 80px empty left gap, unequal cell widths and
+   icon/no-icon height mismatch (16 vs 14px). Mobile equal cells wrapped
+   long labels to 2 lines (row heights 70/70/47) and the 11-link variant's
+   last row stretched 2 items to half width each. Fix: flex equal cells at
+   every width, centred, same height; mobile last row keeps 1/3 width. */
+nav.footer { float: none; margin-bottom: 10px; }
+nav.footer ul { display: flex; flex-wrap: wrap; gap: 0; padding: 0 !important; margin: 0; }
+nav.footer ul li { float: none; flex: 1 1 0; min-width: 0; margin: 0 !important; padding: 0 !important; border-left: none; display: flex; }
+nav.footer ul li a { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 4px; text-align: center; white-space: nowrap; padding: 8px 2px; box-sizing: border-box; margin: 0 !important; }
+nav.footer ul li a .ico { flex: none; }
+@media (max-width: 980px) {
+	nav.footer ul li { flex: 0 0 33.333%; }
+	nav.footer ul li a { min-height: 44px; padding: 12px 2px; }
+}
+
+/* 2026-12-13 nav ico restore: English labels longest; shrink only en cells
+   so icon+PROGRESS fits equal cells at 320 (3-col) and 768 (6-col),
+   no overlap into next cell. zh/zh-tw unchanged. */
+@media (max-width: 980px) {
+	html[lang="en"] nav.primary .sf-menu > li > a,
+	html[lang="en"] nav.primary .sf-menu > li:first-child > a { font-size: 13px; padding-left: 2px; padding-right: 2px; }
+	html[lang="en"] nav.primary .sf-menu > li > a .ico { width: 13px; height: 13px; margin-right: 3px; flex: none; }
+}
+
+/* 2026-12-14 mobile member entry: top mini-nav hidden <=980 hid member too.
+   Show only member-entry li, lang switch right, one row, no squeeze. */
+@media (max-width: 980px) {
+ #top-header .grid_12 { flex-wrap: nowrap; justify-content: space-between; gap: 8px; }
+ #top-header ul { display: flex !important; margin: 0; padding: 0; list-style: none; flex: none; }
+ #top-header ul li { display: none; }
+ #top-header ul li.member-entry { display: block; }
+ #top-header ul li.member-entry a { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding: 10px 2px; min-height: 44px; box-sizing: border-box; font-size: 14px; }
+ #top-header .lang-switch { margin-left: auto !important; white-space: nowrap; font-size: 13px; }
+}
+@media (max-width: 400px) {
+ #top-header ul li.member-entry a { font-size: 13px; }
+ #top-header .lang-switch { font-size: 12px; }
+}
+
+@media (max-width: 400px) {
+ #top-header ul li.member-entry a { font-size: 12px; gap: 2px; }
+ #top-header .lang-switch { font-size: 11px; }
+ #top-header .lang-switch a, #top-header .lang-switch .on { padding: 10px 2px; }
+ #top-header ul li.member-entry { padding: 0 !important; margin: 0 !important; border: none !important; }
+ #top-header .lang-switch { padding-left: 0 !important; border: none !important; }
+ #top-header .lang-switch .sep { margin: 0 2px !important; padding: 0 !important; }
+ #top-header .grid_12 { gap: 4px; }
+}
+
+/* 2026-12-14 top bar restore: original mini-nav left (wrap), member right,
+   lang switch right below; overrides hide-all-but-member block above. */
+@media (max-width:980px){
+ #top-header .grid_12{flex-wrap:wrap;justify-content:flex-start;gap:0 8px}
+ #top-header ul{display:flex !important;flex-wrap:wrap;align-items:center;flex:1 1 100%;margin:0;padding:0;list-style:none}
+ #top-header ul li{display:block;float:none;padding:0 8px;border-left:1px solid #272b3d}
+ #top-header ul li:first-child{border-left:none;padding-left:0}
+ #top-header ul li a{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:10px 2px;min-height:44px;box-sizing:border-box;font-size:14px}
+ #top-header ul li.member-entry{margin-left:auto;padding-right:0}
+ #top-header .lang-switch{order:2;margin-left:auto !important;white-space:nowrap;font-size:13px}
+ #top-header .top-ver{display:none !important}
+}
+@media (max-width:400px){
+ #top-header ul li{padding:0 6px}
+ #top-header ul li a{font-size:13px}
+ #top-header .lang-switch{font-size:12px}
+}
+@media (max-width:980px){
+ #top-header ul li.member-entry{margin-left:auto !important}
+}
+
+/* 2026-12-14 mobile member first row: top bar one row member+lang,
+   primary nav clean 3x2 <=980; desktop nav member only, equal cells. */
+@media (max-width: 980px) {
+ body:has(#top-header li.member-entry) nav.primary .sf-menu > li.nav-member { display: none !important; }
+ #top-header .grid_12 { flex-wrap: nowrap !important; justify-content: flex-end !important; gap: 4px !important; }
+ #top-header ul { display: flex !important; flex-wrap: nowrap !important; flex: none !important; order: 2; margin: 0 !important; margin-left: auto !important; padding: 0 !important; }
+ #top-header ul li { display: none !important; }
+ #top-header ul li.member-entry { display: block !important; margin-left: 0 !important; padding: 0 !important; border: none !important; }
+ #top-header ul li.member-entry a { display: inline-flex !important; align-items: center; gap: 3px; white-space: nowrap; padding: 10px 2px !important; min-height: 44px; box-sizing: border-box; font-size: 14px; color: #fff; font-weight: 700; }
+ #top-header ul li.member-entry a .ico { width: 14px; height: 14px; margin-right: 0; }
+ #top-header .lang-switch { order: 3; margin-left: 8px !important; white-space: nowrap; }
+}
+@media (max-width: 400px) {
+ #top-header ul li.member-entry a { font-size: 13px; }
+ #top-header .lang-switch { font-size: 12px; margin-left: 4px !important; }
+}
+@media (min-width: 981px) {
+ body:has(nav.primary .nav-member) #top-header ul li.member-entry { display: none !important; }
+ nav.primary .sf-menu { display: flex; }
+ nav.primary .sf-menu > li { float: none; display: flex; flex: 1 1 0; min-width: 0; }
+ nav.primary .sf-menu > li > a { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; padding: 0 6px; box-sizing: border-box; }
+ html[lang="en"] nav.primary .sf-menu > li > a { font-size: 13px; letter-spacing: 0; }
+ html[lang="en"] nav.primary .sf-menu > li > a .ico { width: 13px; height: 13px; margin-right: 3px; flex: none; }
+}
+@media (max-width: 400px) {
+ html[lang="en"] #top-header ul li.member-entry a { font-size: 12px; }
+ html[lang="en"] #top-header .lang-switch { font-size: 11px; }
+}
+
+/* 2026-12-14 member align: same size/weight/baseline as lang-switch beside it */
+#top-header .grid_12{align-items:center}
+#top-header ul li.member-entry a{font-size:12px;line-height:16px;font-weight:400;color:#9aa0b8;letter-spacing:.08em;display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+#top-header ul li.member-entry a:hover{color:#fff}
+#top-header ul li.member-entry a .ico{width:13px;height:13px;margin-right:0;color:#9aa0b8;flex:none}
+#top-header .lang-switch{display:inline-flex;align-items:center;line-height:16px}
+@media (max-width:980px){
+ #top-header ul li.member-entry a{font-size:13px !important;padding:10px 2px !important;min-height:44px;box-sizing:border-box}
+ #top-header .lang-switch{font-size:13px}
+ #top-header .lang-switch a,#top-header .lang-switch .on{display:inline-flex;align-items:center;padding:10px 2px;min-height:44px;box-sizing:border-box;font-size:13px;line-height:16px}
+}
+@media (max-width:400px){
+ #top-header ul li.member-entry a{font-size:12px !important}
+ #top-header .lang-switch{font-size:12px}
+ #top-header .lang-switch a,#top-header .lang-switch .on{font-size:12px}
+ html[lang="en"] #top-header ul li.member-entry a{font-size:12px !important}
+ html[lang="en"] #top-header .lang-switch,html[lang="en"] #top-header .lang-switch a,html[lang="en"] #top-header .lang-switch .on{font-size:12px}
+}
+
+/* 2026-12-15 topleft restore: mobile lang back to top-left like v1.1/golden snapshot (x=8), member right; left top no longer empty. */
+@media (max-width:980px){
+ #top-header .grid_12{justify-content:space-between !important}
+ #top-header .lang-switch{order:1 !important;margin-left:0 !important}
+ #top-header ul{order:2 !important;margin-left:auto !important}
+}
+
+/* 2026-12-15 topleft mini-nav restore: original top-left nav (6 items)
+   visible again on mobile, wrap row; lang left below, member right. */
+@media (max-width:980px){
+ #top-header .grid_12{flex-wrap:wrap !important;justify-content:flex-start !important;gap:0 8px !important}
+ #top-header ul{order:1 !important;display:flex !important;flex-wrap:wrap !important;align-items:center;flex:1 1 100% !important;margin:0 !important;padding:0;list-style:none}
+ #top-header ul li{display:block !important;float:none;padding:0 8px;border-left:1px solid #272b3d}
+ #top-header ul li:first-child{border-left:none;padding-left:0}
+ #top-header ul li a{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:10px 2px;min-height:44px;box-sizing:border-box;font-size:14px}
+ #top-header .lang-switch{order:2 !important;margin-left:0 !important;white-space:nowrap}
+ #top-header .member-lang{order:3 !important;margin-left:auto !important;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+ #top-header .top-ver{display:none !important}
+}
+@media (max-width:400px){
+ #top-header ul li{padding:0 6px}
+ #top-header ul li a{font-size:13px}
+}
+
+</style>
      /zh-tw/ 与 /en/ 页：href="../css/responsive.css"
    原则：
    1) 本文件所有规则都包在 max-width 媒体查询里，>980px 一条不生效，
