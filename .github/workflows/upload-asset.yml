@@ -7,6 +7,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: fix/v291-i18n}
-      - run: cat src/i18n/pkg/part-* > PoE2Companion_2.9.1_i18n_Windows_x64.zip && ls -lh PoE2Companion_2.9.1_i18n_Windows_x64.zip && echo "33f4902faad7ecf0b64a79832f99b32d921b34f091c1b5c686e100c04842b315  PoE2Companion_2.9.1_i18n_Windows_x64.zip" | sha256sum -c -
+      - run: cat src/i18n/pkg/part-* > PoE2Companion_2.9.1_i18n_Windows_x64.zip && ls -lh PoE2Companion_2.9.1_i18n_Windows_x64.zip && echo "edd5e8d54d07a67ac26d378f298e64a9c2b1c13589738c94c30e3f8571f2e077  PoE2Companion_2.9.1_i18n_Windows_x64.zip" | sha256sum -c -
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: gh release upload v2.9.1-i18n-preview PoE2Companion_2.9.1_i18n_Windows_x64.zip --repo 177shop-poe2/poe2-companion --clobber
