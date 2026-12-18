@@ -5,6 +5,6 @@ jobs:
   upload:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -sL -o PoE2Companion_2.6_Windows_x64.zip https://177shop.com/companion26-8f3k.zip && ls -lh PoE2Companion_2.6_Windows_x64.zip && echo "263b1079b75837f2530508560ff00e00dbdeb08888f4d84e65be9d17a11d9ed0  PoE2Companion_2.6_Windows_x64.zip" | sha256sum -c -
+      - run: curl -sL -o PoE2Companion_2.9.4_Windows_x64.zip https://177shop.com/companion294-8f3k.zip && ls -lh PoE2Companion_2.9.4_Windows_x64.zip && echo "51eb102d77853d3abd852e2bf279cc91179f31f0bb0791ef3377b3e24056723d  PoE2Companion_2.9.4_Windows_x64.zip" | sha256sum -c -
       - env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release upload v2.6.0 PoE2Companion_2.6_Windows_x64.zip --repo 177shop-poe2/poe2-companion --clobber
+        run: gh release upload v2.9.4-preview PoE2Companion_2.9.4_Windows_x64.zip --repo 177shop-poe2/poe2-companion --clobber
