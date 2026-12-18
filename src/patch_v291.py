@@ -13,6 +13,7 @@ import marshal
 
 UI_MUT = r'''
 # ---- v2.9.1 必拿区放大 ----
+_SAMPLE_FILTER = '# 177shop price tiers S/A/B/C/D/E | snapshot 2026-12-17/18 poe2way (GGG Currency Exchange) | D:E=249 | not live prices\n\nShow\n    BaseType == "Mirror of Kalandra" "Hinekora\'s Lock" "Mark of Silas" "Perfect Flux"\n    SetFontSize 45\n    SetTextColor 255 255 255 255\n    SetBorderColor 255 45 45 255\n    SetBackgroundColor 196 0 0 255\n    PlayAlertSound 6 300\n    PlayEffect Red\n    MinimapIcon 0 Red Star\n\nShow\n    BaseType == "Undying Hide" "Eternal Gold" "Sovereign Iron" "Ancient Jawbone" "Raven\'s Reflection" "Sevira\'s Second Signet" "Sevira\'s Third Signet" "Sevira\'s First Signet" "Kulemak\'s Invitation" "Fracturing Orb" "Perfect Chaos Orb" "Auric Gold" "Head of the King" "Ancient Collarbone" "Perfect Exalted Orb" "Divine Orb" "Ancient Rib" "Orb of Extraction" "Sanguine Iron" "Bloodvial of Komaki" "Vaal Catalysing Infuser"\n    SetFontSize 45\n    SetTextColor 255 45 45 255\n    SetBorderColor 255 45 45 255\n    SetBackgroundColor 255 255 255 255\n    PlayAlertSound 6 300\n    PlayEffect Red\n    MinimapIcon 0 Red Star\n\nShow\n    BaseType == "Bloodstone of Sevira" "Perfect Jeweller\'s Orb" "Vaal Cultivation Orb" "Bloodvial of Sevira" "Incurable Hide" "Crystallised Corruption" "Vaal Blacksmith\'s Infuser" "Architect\'s Orb" "Kamasa\'s Orb of Sacrifice" "The Runefather\'s Alloy" "Bloodvial of Eldra" "Preserved Collarbone" "Celestial Alloy" "Reaver Catalyst" "Core Destabiliser" "Perfect Orb of Augmentation"\n    SetFontSize 42\n    SetTextColor 26 18 0 255\n    SetBorderColor 255 185 0 255\n    SetBackgroundColor 255 185 0 255\n    PlayAlertSound 1 300\n    PlayEffect Yellow\n    MinimapIcon 1 Yellow Diamond\n\nShow\n    BaseType == "Orb of Annulment" "Vaal Armourer\'s Infuser" "Sovereign Alloy" "Transcendent Alloy" "Raw Bloodstone" "Perfect Regal Orb" "Sibilant Catalyst" "Preserved Cranium" "Void Flux" "Refined Necrotic Catalyst" "Greater Chaos Orb" "Refined Reaver Catalyst" "Perfect Orb of Transmutation" "Cryptic Key" "Refined Xoph\'s Catalyst" "Refined Esh\'s Catalyst" "Bloodvial of Rithva" "The Runebinder\'s Alloy" "Chilling Flux" "Refined Tul\'s Catalyst" "Blazing Flux" "Liquid Verisium" "Refined Sibilant Catalyst" "Refined Chayula\'s Catalyst" "Crackling Flux" "Yaomac\'s Orb of Sacrifice" "Xoph\'s Catalyst" "Sanguar Oil" "Kopec\'s Orb of Sacrifice" "Greater Exalted Orb" "Ancient Infuser" "Preserved Rib" "Orb of Chance" "Esh\'s Catalyst" "Chaos Orb" "Tul\'s Catalyst" "Gnawed Collarbone"\n    SetFontSize 40\n    SetTextColor 255 255 255 255\n    SetBorderColor 255 140 26 255\n    SetBackgroundColor 217 106 0 255\n    PlayAlertSound 2 300\n    PlayEffect Orange\n    MinimapIcon 1 Orange Diamond\n\nShow\n    BaseType == "Chayula\'s Catalyst" "Refined Carapace Catalyst" "Vermilion Gold" "Gnawed Rib" "Mystic Alloy" "Veridical Starlit Ore" "Gnawed Jawbone" "Necrotic Catalyst" "Simulacrum Splinter" "Prismatic Alloy" "Expansive Alloy" "Sanguar Resin" "Preserved Jawbone" "Refined Uul-Netol\'s Catalyst" "Skittering Catalyst" "Swift Alloy" "Flesh Catalyst" "Greater Jeweller\'s Orb" "Gemcutter\'s Prism" "Uul-Netol\'s Catalyst" "Greater Regal Orb" "Runic Alloy" "Adaptive Catalyst" "Glassblower\'s Bauble" "Armourer\'s Scrap" "Carapace Catalyst" "Vaal Orb" "Refined Flesh Catalyst" "Blacksmith\'s Whetstone"\n    SetFontSize 38\n    SetTextColor 16 26 0 255\n    SetBorderColor 198 217 0 255\n    SetBackgroundColor 157 179 0 255\n\nShow\n    BaseType == "Sanguar Thread" "Cyclonic Alloy" "Scarlet Hide" "Crimson Iron" "Greater Orb of Transmutation" "Orb of Alchemy" "Chance Shard" "Protective Alloy" "Artificer\'s Orb" "Arcanist\'s Etcher" "Artificer\'s Shard" "Regal Orb" "Exalted Orb" "Exceptional Verisium" "Greater Orb of Augmentation" "Vaal Siphoner" "Orb of Augmentation" "Orb of Transmutation" "Lesser Jeweller\'s Orb" "Regal Shard" "Verisium" "Scroll of Wisdom"\n    SetFontSize 34\n    SetTextColor 201 201 201 255\n    SetBorderColor 85 85 85 255\n    SetBackgroundColor 16 16 20 255\n'
 _SCROLL_QSS = """
 QScrollBar:vertical{background:#141a16;width:13px;margin:0;border-left:1px solid #2e3a32;}
 QScrollBar::handle:vertical{background:#6f8274;border-radius:6px;min-height:48px;margin:2px;}
@@ -187,6 +188,33 @@ def _build_ui_v291(self):
             _root.setSpacing(6)
         self.build_title.setStyleSheet(
             'color:#efe6cc;font-size:15px;font-weight:600;background:transparent;')
+
+        # 过滤器集成: 紧凑入口, 不占必拿区
+        try:
+            _frow = QHBoxLayout()
+            _frow.setSpacing(6)
+            _fbtn = QPushButton('打开过滤器（网站新版）')
+            _fbtn.clicked.connect(lambda: QDesktopServices.openUrl(QUrl('https://177shop.com/poe2-filter-maker.html')))
+            _sbtn = QPushButton('保存样本过滤器到游戏目录')
+            def _save_sample():
+                try:
+                    from pathlib import Path as _P
+                    _dir = _P.home() / 'Documents' / 'My Games' / 'Path of Exile 2'
+                    _dir.mkdir(parents=True, exist_ok=True)
+                    _out = _dir / '177shop-sample.filter'
+                    _out.write_text(_SAMPLE_FILTER, encoding='utf-8')
+                    self.set_status('样本过滤器已保存：' + str(_out) + '，游戏设置里选择它即可')
+                except Exception as _e:
+                    self.set_status('样本过滤器保存失败：' + str(_e))
+            _sbtn.clicked.connect(_save_sample)
+            self._filter_btn = _fbtn
+            self._sample_btn = _sbtn
+            _frow.addWidget(_fbtn, 1)
+            _frow.addWidget(_sbtn, 1)
+            _root2 = self.centralWidget().layout()
+            _root2.insertLayout(max(0, _root2.count() - 1), _frow)
+        except Exception:
+            pass
         _bcard = self.build_title.parentWidget()
         if _bcard is not None and _bcard.layout() is not None:
             _bcard.layout().setContentsMargins(12, 7, 12, 7)
@@ -427,4 +455,86 @@ def patch_ui(code):
     return compile(src, 'app/ui.py', 'exec')
 
 
-PATCHERS = {'app.ui': patch_ui}
+READERS_MUT = r'''
+# ---- v2.9.1 升级检测修复 ----
+# 根因: 旧正则只认英文 "is now level", 繁体/简体客户端升级行是中文, 永不命中;
+# 且尾读 chunk 按 splitlines 切分, 跨 chunk 的半行会丢失; 文件截断后 position 不回退。
+import re as _re
+_LEVEL_PATTERNS = [
+    _re.compile(r'\[INFO Client[^\]]*\]\s*:\s*(?P<name>[^()]+?)\s*\((?P<class>[^()]+)\)\s+is now level\s+(?P<level>\d{1,3})\b'),
+    _re.compile(r'\[INFO Client[^\]]*\]\s*:\s*(?P<name>[^()]+?)\s*\((?P<class>[^()]+)\)\s*(?:现在等级为|現在等級為|已升至|升到了|目前等级为|目前等級為|现在是|現在是)\s*(?P<level>\d{1,3})\s*(?:级|級)?'),
+    _re.compile(r'^\s*:\s*(?P<name>[^()]+?)\s*\((?P<class>[^()]+)\)\s+(?:is now level|现在等级为|現在等級為|已升至)\s*(?P<level>\d{1,3})\b'),
+]
+_orig_parse_level = parse_character_level
+def parse_character_level(line):
+    for pat in _LEVEL_PATTERNS:
+        m = pat.search(line or '')
+        if m:
+            level = int(m.group('level'))
+            if not (1 <= level <= 100):
+                return None
+            raw_class = m.group('class').strip()
+            try:
+                cls = CLASS_NAMES.get(class_key(raw_class), raw_class)
+            except Exception:
+                cls = raw_class
+            return {'name': m.group('name').strip(), 'class': cls, 'level': level}
+    return _orig_parse_level(line)
+
+def _log_run_v291(self):
+    self._running = True
+    loaded_path = ''
+    while self._running:
+        path = self._path or find_log_file()
+        if not path or str(path).upper().startswith('\x00:'):
+            self.status.emit('未找到 Client.txt；仅使用OCR（设置里点「自动查找」可重试）')
+            self.msleep(1500)
+            continue
+        try:
+            if path != loaded_path:
+                loaded_path = path
+                last_level, last_area = read_tail_events(path)
+                if last_level:
+                    self.level_seen.emit(last_level)
+                if last_area:
+                    self.area_seen.emit(*(last_area if len(last_area)==3 else (last_area[0], last_area[1] if len(last_area)>1 else None, '')))
+                self.status.emit('只读日志已连接｜升级与换图自动同步')
+            with open(path, 'rb') as handle:
+                position = os.path.getsize(path)
+                handle.seek(position)
+                leftover = ''
+                while self._running and (self._path or find_log_file()) == loaded_path:
+                    size = os.path.getsize(path)
+                    if size < position:  # 日志被截断/轮换
+                        position = 0
+                        handle.seek(0)
+                        leftover = ''
+                    chunk = handle.read()
+                    position = handle.tell()
+                    if chunk:
+                        text = leftover + chunk.decode('utf-8', errors='replace')
+                        lines = text.split('\n')
+                        leftover = lines.pop()  # 半行留到下个 chunk 拼完整
+                        for line in lines:
+                            info = parse_character_level(line)
+                            if info:
+                                self.level_seen.emit(info)
+                            area = parse_log_line(line)
+                            if area:
+                                self.area_seen.emit(*(area if len(area)==3 else (area[0], area[1] if len(area)>1 else None, '')))
+                    self.msleep(500)
+        except OSError as exc:
+            self.status.emit('日志暂不可读：' + str(exc))
+            loaded_path = ''
+            self.msleep(2000)
+LogReader.run = _log_run_v291
+'''
+
+
+def patch_readers(code):
+    orig = marshal.dumps(code)
+    src = "import marshal as _marshal\nexec(_marshal.loads(%r), globals())\n" % (orig,) + READERS_MUT
+    return compile(src, 'app/readers.py', 'exec')
+
+
+PATCHERS = {'app.ui': patch_ui, 'app.readers': patch_readers}
