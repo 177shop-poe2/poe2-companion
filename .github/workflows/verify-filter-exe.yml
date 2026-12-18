@@ -1,0 +1,47 @@
+name: Verify filter exe on Windows
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/verify-filter-exe.yml"
+      - "releases/filter-v2/**"
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Expand filter zip
+        shell: pwsh
+        run: |
+          $zip = "releases/filter-v2/177shop-filter-v2-windows.zip"
+          if (-not (Test-Path $zip)) { throw "zip not found: $zip" }
+          Expand-Archive -Path $zip -DestinationPath filter-test -Force
+          Get-ChildItem -Recurse filter-test | Select-Object FullName, Length
+      - name: Run launcher exe
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Recurse filter-test -Filter *.exe | Select-Object -First 1
+          if (-not $exe) { throw "exe not found in zip" }
+          Write-Host "EXE: $($exe.FullName) size=$($exe.Length)"
+          $p = Start-Process -FilePath $exe.FullName -PassThru -Wait
+          Write-Host "EXIT_CODE=$($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw "launcher exit code $($p.ExitCode)" }
+      - name: Verify extracted offline HTML
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:TEMP "177shop-filter"
+          Write-Host "TEMP_DIR=$dir"
+          foreach ($f in @("filter-zh.html","filter-en.html","filter-zh-tw.html")) {
+            $path = Join-Path $dir $f
+            if (-not (Test-Path $path)) { throw "missing $path" }
+            $item = Get-Item $path
+            Write-Host "$f size=$($item.Length)"
+            if ($item.Length -lt 200000) { throw "$f too small" }
+            $html = Get-Content $path -Raw
+            foreach ($marker in @("Divine Orb","Fracturing Orb","Sanguar")) {
+              if ($html -notmatch [regex]::Escape($marker)) { throw "$f missing marker $marker" }
+              Write-Host "$f marker OK: $marker"
+            }
+          }
+          Write-Host "FILTER_EXE_WINDOWS_VERIFY_PASS"
