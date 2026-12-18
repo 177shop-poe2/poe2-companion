@@ -4,7 +4,10 @@ on:
   push:
     paths:
       - ".github/workflows/verify-filter-exe.yml"
-      - "releases/filter-v2/**"
+      - "releases/filter-v2/177shop-filter-v2-windows.zip"
+concurrency:
+  group: verify-filter-exe
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: windows-latest
