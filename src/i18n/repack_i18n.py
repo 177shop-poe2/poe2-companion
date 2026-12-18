@@ -1,4 +1,4 @@
-# v2.9 -> v2.9.2(v291补丁) -> i18n语言切换版, 其余条目原样
+# v2.9 -> v2.9.3(v291补丁) -> i18n语言切换版, 其余条目原样
 import hashlib, marshal, struct, sys, zipfile, zlib
 from pathlib import Path
 
@@ -10,7 +10,7 @@ from patch_i18n import make_patcher
 from repack_v291 import parse_carchive, build_carchive
 
 SRC = Path('/home/hatch/workspace/poe2-companion-src/release/PoE2Companion_2.9_Windows_x64.zip')
-OUT = HERE / 'PoE2Companion_2.9.2_i18n_Windows_x64.zip'
+OUT = HERE / 'PoE2Companion_2.9.3_i18n_Windows_x64.zip'
 APP_MODULES = ['app.data', 'app.builds', 'app.talents', 'app.engine',
                'app.readers', 'app.state', 'app.ui', 'app.area_codes']
 
