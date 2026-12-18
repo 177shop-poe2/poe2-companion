@@ -57,6 +57,7 @@ def main():
         for item in zin.infolist():
             data = new_exe if item.filename == exe_name else zin.read(item.filename)
             zout.writestr(item, data)
+        zout.write(HERE / 'README-i18n.md', 'README-i18n.md')
     print('changed modules:', changed)
     print('out:', OUT, OUT.stat().st_size)
     print('sha256:', hashlib.sha256(OUT.read_bytes()).hexdigest())
