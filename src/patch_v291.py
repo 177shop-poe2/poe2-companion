@@ -19,7 +19,7 @@ QScrollBar::handle:vertical{background:#6f8274;border-radius:6px;min-height:48px
 QScrollBar::handle:vertical:hover{background:#93a894;}
 QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}
 QScrollBar::add-page:vertical,QScrollBar::sub-page:vertical{background:transparent;}
-QCheckBox::indicator{width:18px;height:18px;border:1px solid #93a894;border-radius:4px;background:#232b26;}QCheckBox::indicator:checked{background:#33473a;border-color:#9fd3b4;}
+QCheckBox::indicator{width:18px;height:18px;border:1px solid #93a894;border-radius:4px;background:#232b26;}QCheckBox::indicator:checked{background:#8fc7a8;border-color:#cfe8d8;}
 """
 
 
