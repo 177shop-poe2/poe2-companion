@@ -40,7 +40,7 @@ QScrollArea{background:#111512;border:none;}
 QPushButton#warning{text-align:left;padding:8px;background:#3a2f22;color:#f0c987;border:1px solid #a8895a;border-radius:6px;}
 """
 try:
-    TIER_COLORS.update({'permanent':'#e08a7a','key':'#e8b06a','utility':'#8fc7a8'})
+    TIER_COLORS.update({'permanent':'#e08a7a','progress':'#e8b06a','utility':'#8fc7a8'})
 except Exception:
     pass
 
@@ -278,6 +278,8 @@ def _restore_geometry(win, key='window_geometry'):
         pass
 
 def _restore_geometry_once(win, key):
+    if getattr(win, '_user_resized', False):
+        return
     try:
         saved = win.store.data.get(key)
         if isinstance(saved, (list, tuple)) and len(saved) == 4:
@@ -296,6 +298,8 @@ def _mw_resize(self, event):
         _orig_resize(self, event)
     else:
         QMainWindow.resizeEvent(self, event)
+    if not getattr(self, '_geom_restoring', False):
+        self._user_resized = True
     _schedule_save(self, 'window_geometry')
 MainWindow.resizeEvent = _mw_resize
 
@@ -332,6 +336,10 @@ def _check_resize(self, event):
     QDialog.resizeEvent(self, event)
     _schedule_save(self, 'checklist_geometry')
 ChecklistDialog.resizeEvent = _check_resize
+def _check_move(self, event):
+    QDialog.moveEvent(self, event)
+    _schedule_save(self, 'checklist_geometry')
+ChecklistDialog.moveEvent = _check_move
 
 def _find_game_rect():
     # 仅用 Win32 枚举窗口标题/矩形找游戏窗口, 不注入、不读内存
@@ -405,9 +413,7 @@ def _start_snap_watch(win):
         t.setInterval(2000)
         def _tick():
             if win.store.data.get('snap_mode'):
-                game = _find_game_rect()
-                if game != getattr(win, '_last_game_rect', None):
-                    _apply_snap(win)
+                _apply_snap(win)
         t.timeout.connect(_tick)
         t.start()
         win._snap_timer = t
@@ -462,7 +468,7 @@ READERS_MUT = r'''
 import re as _re
 _LEVEL_PATTERNS = [
     _re.compile(r'\[INFO Client[^\]]*\]\s*:\s*(?P<name>[^()]+?)\s*\((?P<class>[^()]+)\)\s+is now level\s+(?P<level>\d{1,3})\b'),
-    _re.compile(r'\[INFO Client[^\]]*\]\s*:\s*(?P<name>[^()]+?)\s*\((?P<class>[^()]+)\)\s*(?:现在等级为|現在等級為|已升至|升到了|目前等级为|目前等級為|现在是|現在是)\s*(?P<level>\d{1,3})\s*(?:级|級)?'),
+    _re.compile(r'\[INFO Client[^\]]*\]\s*:\s*(?P<name>[^()]+?)\s*\((?P<class>[^()]+)\)\s*(?:现在等级为|現在等級為|已升至|已升到|升到了|目前等级为|目前等級為|现在是|現在是)\s*(?P<level>\d{1,3})\s*(?:级|級)?'),
     _re.compile(r'^\s*:\s*(?P<name>[^()]+?)\s*\((?P<class>[^()]+)\)\s+(?:is now level|现在等级为|現在等級為|已升至)\s*(?P<level>\d{1,3})\b'),
 ]
 _orig_parse_level = parse_character_level
@@ -479,7 +485,7 @@ def parse_character_level(line):
             except Exception:
                 cls = raw_class
             return {'name': m.group('name').strip(), 'class': cls, 'level': level}
-    return _orig_parse_level(line)
+    return None  # 不回退原版宽正则: 聊天仿冒英文升级行会被当真
 
 def _log_run_v291(self):
     self._running = True
