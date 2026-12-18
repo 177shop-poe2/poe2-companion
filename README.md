@@ -26,3 +26,21 @@ Windows绿色版工具，当前版本：2.9（1.0新赛季版）。
 
 ## 当前绿色包校验
 SHA256：`19c5b07b7d1b77a2181117e5abd75038eef4c9125698bbb465e8a8fddf0e64e9`
+
+## 过滤器工具（免费）
+
+- 在线制作：[177shop.com 过滤器制作工具](https://177shop.com/poe2-filter-maker.html)（简体 / 繁體 / English）
+- 下载目录：[releases/filter-v2](https://github.com/177shop-poe2/poe2-companion/tree/main/releases/filter-v2)
+  - Windows exe 版：`177shop-filter-v2-windows.zip`
+  - 离线非 exe 版：`filter-zh.html` / `filter-zh-tw.html` / `filter-en.html`
+  - 免费配置包：`177shop-filter-config-pack-v2.zip`（样本过滤器 + 129 件通货 S/A/B/C/D/E 分级表 CSV/JSON + 说明）
+- 物价为 2026-12-17/18 快照，**非实时价格**，请按市价调整阈值后重新导出。
+
+## 支持与高级版（Pro 预告）
+
+- 开荒助手与过滤器工具**免费使用**，不设付费墙，现有功能不会因为将来推出高级版而被收回。
+- 自愿支持入口（Ko-fi / GitHub Sponsors）**尚未开通**，收款方式确认后会在这里和 `.github/FUNDING.yml` 同步公布；在此之前不要向任何冒名链接付款。
+- 高级版（Pro）仍在规划中：设想方向是过滤器配置包的赛季更新与更细的分级预设。**尚未上线、尚未定价、没有发售日期**，请不要为未上线功能预付。
+- 配套网站：[177shop.com 流放2工具箱](https://177shop.com/) —— 开荒攻略、职业攻略、进度工具与第三方工具导航，简体 / 繁體 / English 三语。
+
+非官方粉丝工具，与 Grinding Gear Games 无关。
