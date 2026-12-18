@@ -192,3 +192,13 @@ render_home(g, 'shot-home-after.png')
 print('debug mw size', mw.width(), mw.height(), 'restoring', getattr(mw,'_geom_restoring',None), 'timer', getattr(mw,'_geom_timer',None))
 mw.resize(520,720); app.processEvents(); print('after resize2', mw.width(), mw.height())
 import time; time.sleep(0.9); app.processEvents(); print('saved2', store2.data.get('window_geometry'))
+# filter integration: buttons exist + sample saves to disk (HOME redirected)
+import tempfile
+os.environ['HOME']=tempfile.mkdtemp()
+mw3 = g['MainWindow'].__new__(g['MainWindow']); _QMW.__init__(mw3); mw3.store=FakeStore(); mw3._build_ui(); mw3.show(); app.processEvents()
+print('filter buttons', hasattr(mw3,'_filter_btn'), hasattr(mw3,'_sample_btn'),
+      mw3._filter_btn.text() if hasattr(mw3,'_filter_btn') else None)
+mw3._sample_btn.click(); app.processEvents()
+from pathlib import Path as _P
+_out=_P.home()/'Documents'/'My Games'/'Path of Exile 2'/'177shop-sample.filter'
+print('sample saved', _out.exists(), _out.stat().st_size if _out.exists() else None)
