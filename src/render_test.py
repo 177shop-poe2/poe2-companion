@@ -161,3 +161,34 @@ def render_home(g, out):
 
 render_home(g0, 'shot-home-before.png')
 render_home(g, 'shot-home-after.png')
+
+# ---- v2.9.1 snap/geometry tests ----
+print('--- geometry/snap ---')
+store2 = FakeStore(); store2.data = {'window_geometry':[10,10,500,700]}
+mw = g['MainWindow'].__new__(g['MainWindow'])
+from PySide6.QtWidgets import QMainWindow as _QMW
+_QMW.__init__(mw); mw.store = store2; mw._build_ui(); mw.show(); app.processEvents()
+print('restored geometry', mw.width(), mw.height(), mw.x(), mw.y())
+mw.resize(540, 760); app.processEvents()
+import time; time.sleep(0.8); app.processEvents()
+print('saved after resize', store2.data.get('window_geometry'))
+mw2 = g['MainWindow'].__new__(g['MainWindow']); _QMW.__init__(mw2); mw2.store = store2; mw2._build_ui(); mw2.show(); app.processEvents()
+print('restart restored', mw2.width(), mw2.height())
+# snap: no game window offscreen -> dock right edge
+store2.data['snap_mode'] = True
+mw2._apply_snap(); app.processEvents()
+av = app.primaryScreen().availableGeometry()
+print('snap pos', mw2.x(), mw2.y(), 'screen right edge', av.x()+av.width(), 'win right', mw2.x()+mw2.width())
+# settings checkbox
+try:
+    sd = g['SettingsDialog'](store2, lambda: 'diag', mw2)
+    print('settings snap checkbox', hasattr(sd, '_snap_check'), sd._snap_check.isChecked() if hasattr(sd,'_snap_check') else None)
+    sd._snap_check.setChecked(False); sd.apply(); app.processEvents()
+    print('snap_mode after apply off', store2.data.get('snap_mode'))
+except Exception as e:
+    print('settings test error', type(e).__name__, e)
+# home proportions after compression
+render_home(g, 'shot-home-after.png')
+print('debug mw size', mw.width(), mw.height(), 'restoring', getattr(mw,'_geom_restoring',None), 'timer', getattr(mw,'_geom_timer',None))
+mw.resize(520,720); app.processEvents(); print('after resize2', mw.width(), mw.height())
+import time; time.sleep(0.9); app.processEvents(); print('saved2', store2.data.get('window_geometry'))
