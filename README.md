@@ -1,46 +1,93 @@
-# 流放之路2开荒助手
+# 流放之路2开荒助手 / PoE2 Leveling Companion / 流亡黯道2開荒助手
 
-Windows绿色版工具，当前版本：2.9（1.0新赛季版）。
+**简体中文 | [English](#english) | [繁體中文](#繁體中文)**
 
-## 下载
-前往 [Releases](https://github.com/177shop-poe2/poe2-companion/releases/latest) 下载 `PoE2Companion_2.9_Windows_x64.zip`。
+当前版本 / Current version / 目前版本：**v2.9.6**（预览版 / Preview / 預覽版）
 
-## 使用
-1. 完整解压ZIP，不要在压缩包内直接运行，不要只把exe拖走（exe必须和`_internal`文件夹在一起，否则报python313.dll找不到）。
-2. 退出旧版助手，运行`流放之路2开荒助手.exe`。
-3. Steam国际服不用设置：启动自动查找Client.txt（注册表+全部Steam库，含C盘默认安装），升级/换图自动同步，不用开人物面板。没找到时在设置里点自动查找或手动选择；OCR为兜底。
-4. 天赋图片：滚轮缩放，左键拖动。补充识别：打开人物界面后按Alt＋鼠标左键。
+下载 / Download / 下載：[v2.9.6 Release](https://github.com/177shop-poe2/poe2-companion/releases/tag/v2.9.6-preview) · [全部版本 All releases](https://github.com/177shop-poe2/poe2-companion/releases)
 
-## 功能
-- 只读游戏日志，自动同步升级和地图信息（Steam国际服自动查找）。
-- 屏幕OCR补充识别等级与职业。
-- 等级总览、地图推荐、永久／进度奖励提醒。
-- 十职业天赋路线（含决斗者/暗影1.0新职业），14张本地天赋图。
-- 首页直接显示推荐流派/学什么技能/辅助宝石顺序/天赋方向，识别到职业后自动切换本职业（天赋图片、职业成长弹窗同样自动按本职业）；僧侣优先：冰川之刺＋冰冷同调→集中范围，连击终结不插主攻。
-- 首页可手动填等级（填一次，之后升级由日志自动跟随）；1.0六章剧情：第五章奥瑞亚+第六章区域与必拿奖励（+40精魂/+5%生命/武器组天赋点）；老赛季内容已移除。
+---
 
-![首页界面](shots/v28-home.png)
+## 简体中文
 
-## 只读边界
-不读写游戏内存，不注入，不自动点击，不发送游戏输入，不修改游戏文件。
+Windows 绿色版开荒助手，解压即用，不用安装。
 
-## 当前绿色包校验
-SHA256：`19c5b07b7d1b77a2181117e5abd75038eef4c9125698bbb465e8a8fddf0e64e9`
+### 下载与使用
+1. 下载 `PoE2Companion_2.9.6_Windows_x64.zip`，完整解压，不要在压缩包内直接运行，不要只把 exe 拖走（exe 必须和 `_internal` 文件夹在一起）。
+2. 运行 `流放之路2开荒助手.exe`。
+3. 自动查找 Client.txt（Steam 国际服 / 国服 / 台服），升级、换图自动同步等级与地图；没找到时在设置里手动选择。OCR 为兜底识别。
+4. 界面语言：简体 / English / 繁體，可自动识别客户端语言，也可手动切换。
 
-## 过滤器工具（免费）
+### 功能
+- 必拿区占界面约三分之二，地图、拿的东西、Boss 名字高亮加粗；识别等级等放三分之一小字区。
+- 十职业推荐开荒流派齐全：战士盾墙/猛击、游侠冰射、女巫召唤、佣兵地炼/冰喷、僧侣冰喷/元素、术士火花/冰霜、猎魔人投射物、德鲁伊植物法术、决斗者近战生存、暗影闪避暴击。
+- 推荐流派处有【前期推荐装备】词条与【技能辅助搭配】，随识别职业切换。
+- 前期剧情天赋图在上方原有「天赋图片」入口：自动按识别职业打开对应图（65 点，只有前期剧情，后期/异界天赋没有提供），也可手动切换十职业。图为 GGG 官方 1.0 天赋树数据、177shop 渲染，非毕业树，点前在游戏内核对。
+- 吸附游戏窗口、窗口大小位置保存、等级检测、过滤器入口。
+- 只读游戏日志：不读写游戏内存，不注入，不自动点击，不发送游戏输入，不修改游戏文件。
 
-- 在线制作：[177shop.com 过滤器制作工具](https://177shop.com/poe2-filter-maker.html)（简体 / 繁體 / English）
+⚠️ v2.9.6 为预览版，Windows 实机待验证；如遇启动或识别问题，请到 Issues 反馈。
+
+### 过滤器工具（免费）
+- 在线制作：[177shop.com 过滤器制作](https://177shop.com/poe2-filter-maker.html)（简体 / 繁體 / English）
 - 下载目录：[releases/filter-v2](https://github.com/177shop-poe2/poe2-companion/tree/main/releases/filter-v2)
-  - Windows exe 版：`177shop-filter-v2-windows.zip`
-  - 离线非 exe 版：`filter-zh.html` / `filter-zh-tw.html` / `filter-en.html`
-  - 免费配置包：`177shop-filter-config-pack-v2.zip`（样本过滤器 + 129 件通货 S/A/B/C/D/E 分级表 CSV/JSON + 说明）
-- 物价为 2026-12-17/18 快照，**非实时价格**，请按市价调整阈值后重新导出。
+- 物价为 2026-12-17/18 快照，非实时价格。
 
-## 支持与高级版（Pro 预告）
+配套网站：[177shop.com](https://177shop.com/)。非官方粉丝工具，与 Grinding Gear Games 无关。
 
-- 开荒助手与过滤器工具**免费使用**，不设付费墙，现有功能不会因为将来推出高级版而被收回。
-- 自愿支持入口（Ko-fi / GitHub Sponsors）**尚未开通**，收款方式确认后会在这里和 `.github/FUNDING.yml` 同步公布；在此之前不要向任何冒名链接付款。
-- 高级版（Pro）仍在规划中：设想方向是过滤器配置包的赛季更新与更细的分级预设。**尚未上线、尚未定价、没有发售日期**，请不要为未上线功能预付。
-- 配套网站：[177shop.com 流放2工具箱](https://177shop.com/) —— 开荒攻略、职业攻略、进度工具与第三方工具导航，简体 / 繁體 / English 三语。
+---
 
-非官方粉丝工具，与 Grinding Gear Games 无关。
+## English
+
+A portable Windows leveling companion for Path of Exile 2. Unzip and run, no installation.
+
+### Download and use
+1. Download `PoE2Companion_2.9.6_Windows_x64.zip` from the [v2.9.6 Release](https://github.com/177shop-poe2/poe2-companion/releases/tag/v2.9.6-preview) and extract it fully. Do not run it inside the zip and do not move the exe alone (it must stay with the `_internal` folder).
+2. Run the exe.
+3. It auto-finds Client.txt (international / China / Taiwan clients) and syncs level and zone on level-up and zone change. Pick the file manually in settings if not found. OCR is a fallback.
+4. UI languages: Simplified Chinese / English / Traditional Chinese, with auto-detection of the game client language and manual switching.
+
+### Features
+- Must-take rewards take about two thirds of the window; map, reward and Boss names are highlighted and bold. Level detection and other info sit in the smaller third.
+- Recommended leveling builds for all ten classes: Warrior Shield Wall/Slam, Ranger Ice Shot, Witch Minions, Mercenary Ground Ignite/Ice Spray, Monk Ice Spray/Elemental, Sorceress Spark/Frost, Huntress Projectiles, Druid Plant Spells, Duelist Melee/Survival, Shadow Evasion/Crit.
+- Each build shows early gear affixes and skill/support links, switching with the detected class.
+- Early campaign passive trees are in the original Talent Images viewer at the top: it opens your detected class automatically (65 points, campaign only, no endgame/atlas tree provided), and you can switch between all ten classes. Rendered by 177shop from GGG official 1.0 passive tree data; not a finished endgame tree, check in game before allocating.
+- Dock-to-game window mode, window size/position saving, level detection, loot filter shortcut.
+- Read-only: no game memory access, no injection, no auto-clicking, no game input, no game file changes.
+
+⚠️ v2.9.6 is a preview build pending real Windows verification. Please report startup or detection issues in Issues.
+
+### Loot filter tool (free)
+- Online maker: [177shop.com Filter Maker](https://177shop.com/en/poe2-filter-maker.html)
+- Downloads: [releases/filter-v2](https://github.com/177shop-poe2/poe2-companion/tree/main/releases/filter-v2)
+- Prices are a 2026-12-17/18 snapshot, not live prices.
+
+Website: [177shop.com](https://177shop.com/en/). Unofficial fan tool, not affiliated with Grinding Gear Games.
+
+---
+
+## 繁體中文
+
+Windows 免安裝版開荒助手，解壓即可使用，不用安裝。台服《流亡黯道2》與國際服繁體介面皆可。
+
+### 下載與使用
+1. 下載 `PoE2Companion_2.9.6_Windows_x64.zip`，完整解壓，不要在壓縮包內直接執行，不要只把 exe 拖走（exe 必須和 `_internal` 資料夾在一起）。
+2. 執行 exe。
+3. 自動尋找 Client.txt（台服 / 國際服 / 國服），升級、換圖自動同步等級與地圖；找不到時在設定裡手動選擇。OCR 為備援辨識。
+4. 介面語言：簡體 / English / 繁體，可自動辨識遊戲客戶端語言，也可手動切換。
+
+### 功能
+- 必拿區佔介面約三分之二，地圖、拿的東西、Boss 名字高亮加粗；辨識等級等放在三分之一小字區。
+- 十職業推薦開荒流派齊全，隨辨識職業自動切換，推薦流派處有【前期推薦裝備】詞綴與【技能輔助搭配】。
+- 前期劇情天賦圖在上方原有「天賦圖片」入口：自動按辨識職業開啟對應圖（65 點，只有前期劇情，後期/異界天賦沒有提供），也可手動切換十職業。圖為 GGG 官方 1.0 天賦樹資料、177shop 渲染，非畢業樹，點之前請在遊戲內核對。
+- 吸附遊戲視窗、視窗大小位置保存、等級偵測、過濾器入口。
+- 只讀遊戲紀錄：不讀寫遊戲記憶體，不注入，不自動點擊，不傳送遊戲輸入，不修改遊戲檔案。
+
+⚠️ v2.9.6 為預覽版，Windows 實機待驗證；如遇啟動或辨識問題，請到 Issues 回報。
+
+### 過濾器工具（免費）
+- 線上製作：[177shop.com 過濾器製作](https://177shop.com/zh-tw/poe2-filter-maker.html)
+- 下載目錄：[releases/filter-v2](https://github.com/177shop-poe2/poe2-companion/tree/main/releases/filter-v2)
+- 物價為 2026-12-17/18 快照，非即時價格。
+
+配套網站：[177shop.com](https://177shop.com/zh-tw/)。非官方粉絲工具，與 Grinding Gear Games 無關。
