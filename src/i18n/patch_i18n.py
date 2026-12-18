@@ -52,7 +52,7 @@ PATCH_EN = {
  '职业成长／装备': 'Class / Gear', '天赋图片': 'Passive tree',
  '等级总览': 'Levels', '全部清单': 'Checklist', '工具站': 'Tools',
  '交付／确认：': 'Turn in / confirm: ', '保存样本过滤器到游戏目录': 'Save sample filter to game folder',
- '全部剧情必拿清单 · 1.0（助手 v2.9.1）': 'Campaign Must-Grab Checklist · 1.0 (Companion v2.9.1)',
+ '全部剧情必拿清单 · 1.0（助手 v2.9.2）': 'Campaign Must-Grab Checklist · 1.0 (Companion v2.9.2)',
  '只读日志已连接｜升级与换图自动同步': 'Log connected | level-ups and zone changes auto-sync',
  '地图待确认': 'Zone TBC', '地图：': 'Zone: ', '奖励待确认': 'Reward TBC', '完成': 'Done',
  '待确认': 'TBC', '打开过滤器（网站新版）': 'Open Filter Maker (website)',
@@ -70,7 +70,7 @@ PATCH_EN = {
 }
 PATCH_TW = {
  '交付／确认：': '交付／確認：', '保存样本过滤器到游戏目录': '儲存範例過濾器到遊戲目錄',
- '全部剧情必拿清单 · 1.0（助手 v2.9.1）': '全部劇情必拿清單 · 1.0（助手 v2.9.1）',
+ '全部剧情必拿清单 · 1.0（助手 v2.9.2）': '全部劇情必拿清單 · 1.0（助手 v2.9.2）',
  '地图待确认': '地圖待確認', '地图：': '地圖：', '奖励待确认': '獎勵待確認',
  '待确认': '待確認', '打开过滤器（网站新版）': '開啟過濾器（網站新版）',
  '样本过滤器保存失败：': '範例過濾器儲存失敗：', '样本过滤器已保存：': '範例過濾器已儲存：',
