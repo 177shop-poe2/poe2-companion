@@ -14,13 +14,34 @@ import marshal
 UI_MUT = r'''
 # ---- v2.9.1 必拿区放大 ----
 _SCROLL_QSS = """
-QScrollBar:vertical{background:#14181f;width:13px;margin:0;border-left:1px solid #2c333f;}
-QScrollBar::handle:vertical{background:#7d8aa0;border-radius:6px;min-height:48px;margin:2px;}
-QScrollBar::handle:vertical:hover{background:#a8b6cc;}
+QScrollBar:vertical{background:#141a16;width:13px;margin:0;border-left:1px solid #2e3a32;}
+QScrollBar::handle:vertical{background:#6f8274;border-radius:6px;min-height:48px;margin:2px;}
+QScrollBar::handle:vertical:hover{background:#93a894;}
 QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0;}
 QScrollBar::add-page:vertical,QScrollBar::sub-page:vertical{background:transparent;}
-QCheckBox::indicator{width:18px;height:18px;}
+QCheckBox::indicator{width:18px;height:18px;border:1px solid #93a894;border-radius:4px;background:#232b26;}QCheckBox::indicator:checked{background:#33473a;border-color:#9fd3b4;}
 """
+
+
+# v2.9.1 整体配色: 墨绿炭底 + 玉石绿强调 + 哑光铜点缀 (color_check 无违和, 对比度舒适区)
+_PALETTE_QSS = """
+QMainWindow,QDialog,QWidget{background:#111512;color:#e6e2d6;}
+QFrame#recommendCard{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #232a22,stop:1 #171d19);border:1px solid #6d5c3d;border-radius:10px;}
+QPushButton{background:#232b26;color:#e6e2d6;border:1px solid #3a463e;border-radius:6px;padding:8px 12px;font-size:12px;}
+QPushButton:hover{background:#2e3831;border-color:#a8895a;}
+QPushButton:pressed{background:#1a211c;}
+QLineEdit,QSpinBox,QDoubleSpinBox,QComboBox{background:#1a211c;color:#e6e2d6;border:1px solid #3a463e;padding:6px;border-radius:4px;}
+QCheckBox{color:#e6e2d6;spacing:7px;}
+QTabWidget::pane{border:1px solid #3a463e;}
+QTabBar::tab{background:#1c231f;padding:8px;color:#c9cec2;}
+QTabBar::tab:selected{background:#33473a;color:#eaf2e4;}
+QScrollArea{background:#111512;border:none;}
+QPushButton#warning{text-align:left;padding:8px;background:#3a2f22;color:#f0c987;border:1px solid #a8895a;border-radius:6px;}
+"""
+try:
+    TIER_COLORS.update({'permanent':'#e08a7a','key':'#e8b06a','utility':'#8fc7a8'})
+except Exception:
+    pass
 
 def _big_label(text, size, color, bold=False):
     w = label(text, size, color, bold)
@@ -44,20 +65,20 @@ class RewardWidget(QFrame):
         badge = _big_label(TIER_NAMES.get(tier, '待确认'), 12, TIER_COLORS.get(tier, '#ffffff'), True)
         badge.setMinimumWidth(68)
         top.addWidget(badge)
-        top.addWidget(_big_label(reward.get('title') or '奖励待确认', 15, '#f6f1e6', True), 1)
+        top.addWidget(_big_label(reward.get('title') or '奖励待确认', 15, '#f2eee0', True), 1)
         layout.addLayout(top)
         _zone = ZONE_BY_ID.get(reward.get('zone')) or {}
         _map = ' '.join(x for x in [_zone.get('zh', ''), _zone.get('en', '')] if x) or '地图待确认'
         _lv = _zone.get('level')
         _lv_text = f'约{_lv}级' if _lv else '等级待确认'
-        layout.addWidget(_big_label(f'地图：{_map}  ·  {_lv_text}', 13, '#9fc7e8', True))
+        layout.addWidget(_big_label(f'地图：{_map}  ·  {_lv_text}', 13, '#9fd3b4', True))
         if reward.get('detail'):
-            layout.addWidget(_big_label(reward['detail'], 13, '#d8d3c8'))
+            layout.addWidget(_big_label(reward['detail'], 13, '#d9dcd0'))
         if reward.get('turn_in'):
-            layout.addWidget(_big_label('交付／确认：' + reward['turn_in'], 13, '#f5c87e'))
+            layout.addWidget(_big_label('交付／确认：' + reward['turn_in'], 13, '#f0c987'))
         self.setStyleSheet(
-            'QFrame#rewardCard{background:#20242e;border:1px solid #46536a;border-radius:10px;}'
-            'QFrame#rewardCard:hover{border-color:#8a6f3e;}'
+            'QFrame#rewardCard{background:#1e2620;border:1px solid #46564a;border-radius:10px;}'
+            'QFrame#rewardCard:hover{border-color:#a8895a;}'
             'QCheckBox{spacing:0;}' + _SCROLL_QSS)
 
 class ChecklistDialog(QDialog):
@@ -68,17 +89,18 @@ class ChecklistDialog(QDialog):
         _avail = QApplication.primaryScreen().availableGeometry() if QApplication.primaryScreen() else None
         self.resize(700, min(800, _avail.height() - 60) if _avail else 800)
         self.setMinimumSize(620, 560)
+        self.setStyleSheet(_PALETTE_QSS + _SCROLL_QSS)
         root = QVBoxLayout(self)
         root.setContentsMargins(14, 12, 14, 12)
         root.setSpacing(8)
         root.addWidget(_big_label(
-            '红色为永久成长，橙色为关键进度，蓝色为实用解锁。勾选仅修改助手本地记录。',
-            14, '#e2d3ac'))
+            '红色为永久成长，橙色为关键进度，绿色为实用解锁。勾选仅修改助手本地记录。',
+            14, '#d8dcc8'))
         tabs = QTabWidget()
         tabs.setStyleSheet(
-            'QTabBar::tab{background:#242b34;padding:8px 14px;color:#ddd;font-size:14px;}'
-            'QTabBar::tab:selected{background:#51442b;color:#ffe4a3;font-weight:600;}'
-            'QTabWidget::pane{border:1px solid #3a414c;}' + _SCROLL_QSS)
+            'QTabBar::tab{background:#1c231f;padding:8px 14px;color:#c9cec2;font-size:14px;}'
+            'QTabBar::tab:selected{background:#33473a;color:#eaf2e4;font-weight:600;}'
+            'QTabWidget::pane{border:1px solid #3a463e;}' + _SCROLL_QSS)
         root.addWidget(tabs, 1)
         for act_id, act in ACTS.items():
             if act_id == 'maps':
@@ -98,7 +120,7 @@ class ChecklistDialog(QDialog):
                     continue
                 column.addWidget(_big_label(
                     f"{zone.get('zh','')} · {zone.get('en','')}  |  约{zone.get('level','')}级",
-                    16, '#f0cd82', True))
+                    16, '#e9d9ae', True))
                 for reward in rewards:
                     column.addWidget(RewardWidget(
                         reward, reward['id'] in store.checked(), store.set_checked))
@@ -115,38 +137,55 @@ _orig_build_ui = MainWindow._build_ui
 def _build_ui_v291(self):
     _orig_build_ui(self)
     try:
-        self.setStyleSheet(self.styleSheet() + _SCROLL_QSS)
+        self.setStyleSheet(self.styleSheet() + _PALETTE_QSS + _SCROLL_QSS)
+        _qa = QApplication.instance()
+        if _qa is not None:
+            _qa.setStyleSheet((_qa.styleSheet() or '') + _PALETTE_QSS + _SCROLL_QSS)
         self.scroll.verticalScrollBar().setSingleStep(32)
         self.reward_layout.setSpacing(10)
         self.reward_title.setStyleSheet(
-            'color:#f2d28a;font-size:18px;font-weight:600;background:transparent;')
+            'color:#e9d9ae;font-size:18px;font-weight:600;background:transparent;')
         # 读取等级卡压缩, 空间让给必拿区
         self.level_label.setStyleSheet(
-            'color:#ffffff;font-size:20px;font-weight:600;background:transparent;')
+            'color:#f2eee0;font-size:20px;font-weight:600;background:transparent;')
         self.recommend_title.setStyleSheet(
-            'color:#fff3d5;font-size:16px;font-weight:600;background:transparent;')
+            'color:#efe6cc;font-size:16px;font-weight:600;background:transparent;')
         self.recommend_detail.setStyleSheet(
-            'color:#d0d1d4;font-size:12px;font-weight:400;background:transparent;')
+            'color:#c9cec2;font-size:12px;font-weight:400;background:transparent;')
         self.target_label.setStyleSheet(
-            'color:#e7c678;font-size:11px;font-weight:600;background:transparent;')
+            'color:#d9b878;font-size:11px;font-weight:600;background:transparent;')
         self.next_label.setStyleSheet(
-            'color:#b8c9d8;font-size:11px;font-weight:400;background:transparent;')
+            'color:#a9c4b2;font-size:11px;font-weight:400;background:transparent;')
         _card = self.recommend_title.parentWidget()
         if _card is not None and _card.layout() is not None:
             _card.layout().setContentsMargins(12, 8, 12, 8)
             _card.layout().setSpacing(3)
         self.reward_count.setStyleSheet(
-            'color:#aaa79f;font-size:12px;font-weight:400;background:transparent;')
+            'color:#a9b0a4;font-size:12px;font-weight:400;background:transparent;')
+
+        # 整体配色: 原界面内联标签色映射到新色板
+        _cmap = {'#f2d28a':'#e9d9ae','#fff3d5':'#efe6cc','#87d8b0':'#8fc7a8',
+                 '#86cfa6':'#8fc7a8','#8fa5b9':'#a9c4b2','#c6c2ba':'#c9cec2',
+                 '#aeb9c6':'#a9b0a4','#f0c86b':'#e9d9ae','#e7c678':'#d9b878',
+                 '#b8c9d8':'#a9c4b2','#d0d1d4':'#c9cec2','#aaa79f':'#a9b0a4',
+                 '#c9c5bc':'#c9cec2','#d7c9a9':'#d8dcc8','#f0bf72':'#e9d9ae',
+                 '#f2eee4':'#f2eee0','#ffd29b':'#f0c987','#ffe4a3':'#eaf2e4'}
+        for _w in self.findChildren(QLabel):
+            _ss = _w.styleSheet() or ''
+            for _a, _b in _cmap.items():
+                _ss = _ss.replace(_a, _b)
+            if _ss != (_w.styleSheet() or ''):
+                _w.setStyleSheet(_ss)
         self.scroll.setMinimumHeight(120)
         self.scroll.viewport().setAutoFillBackground(True)
-        self.scroll.setStyleSheet('QScrollArea{background:#11141a;border:none;}')
+        self.scroll.setStyleSheet('QScrollArea{background:#111512;border:none;}')
         # 根间距与推荐流派卡小幅收紧, 总高不涨
         _root = self.centralWidget().layout()
         if _root is not None:
             _root.setContentsMargins(14, 10, 14, 10)
             _root.setSpacing(6)
         self.build_title.setStyleSheet(
-            'color:#fff3d5;font-size:15px;font-weight:600;background:transparent;')
+            'color:#efe6cc;font-size:15px;font-weight:600;background:transparent;')
         _bcard = self.build_title.parentWidget()
         if _bcard is not None and _bcard.layout() is not None:
             _bcard.layout().setContentsMargins(12, 7, 12, 7)
