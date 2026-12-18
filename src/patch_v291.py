@@ -24,23 +24,23 @@ QCheckBox::indicator{width:18px;height:18px;border:1px solid #93a894;border-radi
 """
 
 
-# v2.9.1 整体配色: 墨绿炭底 + 玉石绿强调 + 哑光铜点缀 (color_check 无违和, 对比度舒适区)
+# v2.9.1 整体配色: 墨绿炭底 + 玉石绿强调 + 玉石绿点缀 (color_check 无违和, 对比度舒适区)
 _PALETTE_QSS = """
-QMainWindow,QDialog,QWidget{background:#111512;color:#e6e2d6;}
-QFrame#recommendCard{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #232a22,stop:1 #171d19);border:1px solid #6d5c3d;border-radius:10px;}
-QPushButton{background:#232b26;color:#e6e2d6;border:1px solid #3a463e;border-radius:6px;padding:8px 12px;font-size:12px;}
-QPushButton:hover{background:#2e3831;border-color:#a8895a;}
+QMainWindow,QDialog,QWidget{background:#111512;color:#e4e8e2;}
+QFrame#recommendCard{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #202b24,stop:1 #171d19);border:1px solid #3f5a4a;border-radius:10px;}
+QPushButton{background:#232b26;color:#e4e8e2;border:1px solid #3a463e;border-radius:6px;padding:8px 12px;font-size:12px;}
+QPushButton:hover{background:#2e3831;border-color:#7fb69a;}
 QPushButton:pressed{background:#1a211c;}
-QLineEdit,QSpinBox,QDoubleSpinBox,QComboBox{background:#1a211c;color:#e6e2d6;border:1px solid #3a463e;padding:6px;border-radius:4px;}
-QCheckBox{color:#e6e2d6;spacing:7px;}
+QLineEdit,QSpinBox,QDoubleSpinBox,QComboBox{background:#1a211c;color:#e4e8e2;border:1px solid #3a463e;padding:6px;border-radius:4px;}
+QCheckBox{color:#e4e8e2;spacing:7px;}
 QTabWidget::pane{border:1px solid #3a463e;}
 QTabBar::tab{background:#1c231f;padding:8px;color:#c9cec2;}
 QTabBar::tab:selected{background:#33473a;color:#eaf2e4;}
 QScrollArea{background:#111512;border:none;}
-QPushButton#warning{text-align:left;padding:8px;background:#3a2f22;color:#f0c987;border:1px solid #a8895a;border-radius:6px;}
+QPushButton#warning{text-align:left;padding:8px;background:#22332a;color:#9fd3b4;border:1px solid #7fb69a;border-radius:6px;}
 """
 try:
-    TIER_COLORS.update({'permanent':'#e08a7a','progress':'#e8b06a','utility':'#8fc7a8'})
+    TIER_COLORS.update({'permanent':'#e08a7a','progress':'#8fb8c9','utility':'#8fc7a8'})
 except Exception:
     pass
 
@@ -66,7 +66,7 @@ class RewardWidget(QFrame):
         badge = _big_label(TIER_NAMES.get(tier, '待确认'), 12, TIER_COLORS.get(tier, '#ffffff'), True)
         badge.setMinimumWidth(68)
         top.addWidget(badge)
-        top.addWidget(_big_label(reward.get('title') or '奖励待确认', 15, '#f2eee0', True), 1)
+        top.addWidget(_big_label(reward.get('title') or '奖励待确认', 15, '#eef2ec', True), 1)
         layout.addLayout(top)
         _zone = ZONE_BY_ID.get(reward.get('zone')) or {}
         _map = ' '.join(x for x in [_zone.get('zh', ''), _zone.get('en', '')] if x) or '地图待确认'
@@ -76,10 +76,10 @@ class RewardWidget(QFrame):
         if reward.get('detail'):
             layout.addWidget(_big_label(reward['detail'], 13, '#d9dcd0'))
         if reward.get('turn_in'):
-            layout.addWidget(_big_label('交付／确认：' + reward['turn_in'], 13, '#f0c987'))
+            layout.addWidget(_big_label('交付／确认：' + reward['turn_in'], 13, '#9fd3b4'))
         self.setStyleSheet(
             'QFrame#rewardCard{background:#1e2620;border:1px solid #46564a;border-radius:10px;}'
-            'QFrame#rewardCard:hover{border-color:#a8895a;}'
+            'QFrame#rewardCard:hover{border-color:#7fb69a;}'
             'QCheckBox{spacing:0;}' + _SCROLL_QSS)
 
 class ChecklistDialog(QDialog):
@@ -95,7 +95,7 @@ class ChecklistDialog(QDialog):
         root.setContentsMargins(14, 12, 14, 12)
         root.setSpacing(8)
         root.addWidget(_big_label(
-            '红色为永久成长，橙色为关键进度，绿色为实用解锁。勾选仅修改助手本地记录。',
+            '红色为永久成长，蓝色为关键进度，绿色为实用解锁。勾选仅修改助手本地记录。',
             14, '#d8dcc8'))
         tabs = QTabWidget()
         tabs.setStyleSheet(
@@ -121,7 +121,7 @@ class ChecklistDialog(QDialog):
                     continue
                 column.addWidget(_big_label(
                     f"{zone.get('zh','')} · {zone.get('en','')}  |  约{zone.get('level','')}级",
-                    16, '#e9d9ae', True))
+                    16, '#cfe8d8', True))
                 for reward in rewards:
                     column.addWidget(RewardWidget(
                         reward, reward['id'] in store.checked(), store.set_checked))
@@ -145,17 +145,17 @@ def _build_ui_v291(self):
         self.scroll.verticalScrollBar().setSingleStep(32)
         self.reward_layout.setSpacing(10)
         self.reward_title.setStyleSheet(
-            'color:#e9d9ae;font-size:18px;font-weight:600;background:transparent;')
+            'color:#cfe8d8;font-size:18px;font-weight:600;background:transparent;')
         # 自动读取角色区大幅压缩: 只留状态/目标/下一步紧凑行, 说明行隐藏
         self.level_label.setStyleSheet(
-            'color:#f2eee0;font-size:18px;font-weight:600;background:transparent;')
+            'color:#eef2ec;font-size:18px;font-weight:600;background:transparent;')
         self.badge_label.setStyleSheet(
-            'color:#e9d9ae;font-size:11px;font-weight:600;background:transparent;')
+            'color:#cfe8d8;font-size:11px;font-weight:600;background:transparent;')
         self.recommend_title.setStyleSheet(
-            'color:#efe6cc;font-size:14px;font-weight:600;background:transparent;')
+            'color:#e4ece6;font-size:14px;font-weight:600;background:transparent;')
         self.recommend_detail.hide()
         self.target_label.setStyleSheet(
-            'color:#d9b878;font-size:11px;font-weight:600;background:transparent;')
+            'color:#a9c4b2;font-size:11px;font-weight:600;background:transparent;')
         self.next_label.setStyleSheet(
             'color:#a9c4b2;font-size:11px;font-weight:400;background:transparent;')
         _card = self.recommend_title.parentWidget()
@@ -166,12 +166,12 @@ def _build_ui_v291(self):
             'color:#a9b0a4;font-size:12px;font-weight:400;background:transparent;')
 
         # 整体配色: 原界面内联标签色映射到新色板
-        _cmap = {'#f2d28a':'#e9d9ae','#fff3d5':'#efe6cc','#87d8b0':'#8fc7a8',
+        _cmap = {'#f2d28a':'#cfe8d8','#fff3d5':'#e4ece6','#87d8b0':'#8fc7a8',
                  '#86cfa6':'#8fc7a8','#8fa5b9':'#a9c4b2','#c6c2ba':'#c9cec2',
-                 '#aeb9c6':'#a9b0a4','#f0c86b':'#e9d9ae','#e7c678':'#d9b878',
+                 '#aeb9c6':'#a9b0a4','#f0c86b':'#cfe8d8','#e7c678':'#a9c4b2',
                  '#b8c9d8':'#a9c4b2','#d0d1d4':'#c9cec2','#aaa79f':'#a9b0a4',
-                 '#c9c5bc':'#c9cec2','#d7c9a9':'#d8dcc8','#f0bf72':'#e9d9ae',
-                 '#f2eee4':'#f2eee0','#ffd29b':'#f0c987','#ffe4a3':'#eaf2e4'}
+                 '#c9c5bc':'#c9cec2','#d7c9a9':'#d8dcc8','#f0bf72':'#cfe8d8',
+                 '#f2eee4':'#eef2ec','#ffd29b':'#9fd3b4','#ffe4a3':'#eaf2e4'}
         for _w in self.findChildren(QLabel):
             _ss = _w.styleSheet() or ''
             for _a, _b in _cmap.items():
@@ -187,7 +187,7 @@ def _build_ui_v291(self):
             _root.setContentsMargins(14, 10, 14, 10)
             _root.setSpacing(6)
         self.build_title.setStyleSheet(
-            'color:#efe6cc;font-size:15px;font-weight:600;background:transparent;')
+            'color:#e4ece6;font-size:15px;font-weight:600;background:transparent;')
 
         # 过滤器集成: 紧凑入口, 不占必拿区
         try:
