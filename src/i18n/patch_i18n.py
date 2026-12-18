@@ -72,10 +72,45 @@ WRAPPER = r'''
 import marshal as _m, os as _os, types as _types
 from pathlib import Path as _Path
 _LANG_FILE = _Path.home() / '.poe2companion_lang'
+def _detect_client_lang():
+    # 自动识别客户端语言: 读 Client.txt 尾部日志格式 (国服简体/台服繁体/国际服英文)
+    _cands = []
+    _env = _os.environ.get('POE2_CLIENT_TXT')
+    if _env:
+        _cands.append(_Path(_env))
+    _home = _Path.home()
+    _cands += [_home / 'Documents' / 'My Games' / 'Path of Exile 2' / 'logs' / 'Client.txt',
+               _home / 'Documents' / 'My Games' / 'Path of Exile 2' / 'Client.txt']
+    for _drive in ('C:', 'D:', 'E:', 'F:'):
+        _cands += [_Path(_drive + '\\WeGameApps\\rail_apps\\流放之路2\\logs\\Client.txt'),
+                   _Path(_drive + '\\WeGameApps\\rail_apps\\Path of Exile 2\\logs\\Client.txt'),
+                   _Path(_drive + '\\Program Files (x86)\\Grinding Gear Games\\Path of Exile 2\\logs\\Client.txt'),
+                   _Path(_drive + '\\Grinding Gear Games\\Path of Exile 2\\logs\\Client.txt'),
+                   _Path(_drive + '\\Program Files (x86)\\Steam\\steamapps\\common\\Path of Exile 2\\logs\\Client.txt')]
+    for _p in _cands:
+        try:
+            if not _p.is_file():
+                continue
+            with open(_p, 'rb') as _f:
+                _f.seek(0, 2)
+                _size = _f.tell()
+                _f.seek(max(0, _size - 262144))
+                _text = _f.read().decode('utf-8', 'ignore')
+        except Exception:
+            continue
+        _en = _text.count('is now level') + _text.count('You have entered')
+        _tw = _text.count('現在等級為') + _text.count('目前等級為') + _text.count('進入') + _text.count('已升至')
+        _zh = _text.count('现在等级为') + _text.count('目前等级为') + _text.count('进入') + _text.count('升到了')
+        _best = max((_en, 'en'), (_tw, 'tw'), (_zh, 'zh'))
+        if _best[0] > 0:
+            return _best[1]
+    return None
 try:
     _LANG = _LANG_FILE.read_text(encoding='utf-8').strip()
+    _LANG_MANUAL = _LANG in ('zh', 'en', 'tw')
 except Exception:
-    _LANG = _os.environ.get('POE2COMPANION_LANG', 'zh')
+    _LANG = _os.environ.get('POE2COMPANION_LANG') or _detect_client_lang() or 'zh'
+    _LANG_MANUAL = False
 _DICT = _I18N_DICTS.get(_LANG, {})
 _KEYS = sorted((k for k in _DICT if len(k) >= 2), key=len, reverse=True)
 def _tr(s):
@@ -120,8 +155,8 @@ try:
             _title = _L('🌐 Language')
             _title.setStyleSheet('font-size:14px;font-weight:bold;color:#9fd3b4;')
             _lay.addWidget(_title)
-            _cur = _LANG if _LANG in ('zh', 'en', 'tw') else 'zh'
-            for _code, _name in (('zh', '简体中文'), ('en', 'English'), ('tw', '繁體中文')):
+            _cur = _LANG if _LANG_MANUAL else 'auto'
+            for _code, _name in (('auto', '自动/Auto'), ('zh', '简体中文'), ('en', 'English'), ('tw', '繁體中文')):
                 _btn = _B(('● ' if _code == _cur else '') + _name)
                 _btn.setMinimumHeight(36)
                 _btn.setStyleSheet(
@@ -132,7 +167,10 @@ try:
                 def _make(c=_code):
                     def _go():
                         try:
-                            _LANG_FILE.write_text(c, encoding='utf-8')
+                            if c == 'auto':
+                                _LANG_FILE.unlink(missing_ok=True)
+                            else:
+                                _LANG_FILE.write_text(c, encoding='utf-8')
                         except Exception:
                             pass
                         import subprocess as _sp, sys as _sys
