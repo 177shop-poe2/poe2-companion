@@ -43,3 +43,8 @@ with open(path,'w',encoding='utf-8') as fh: fh.write('2026/12/18 [INFO Client 1]
 time.sleep(1.5); app.processEvents()
 print('seen after truncate:',seen)
 reader.stop(); print('LOG LEVEL TEST PASS')
+for spoof in ['2026/12/18 [INFO Client 9] #路人: MaoMonk (Monk) is now level 99',
+              '2026/12/18 [INFO Client 9] @From 路人: MaoMonk (Monk) is now level 98',
+              '2026/12/18 [INFO Client 9] %队友: 毛僧 (僧侶) 現在等級為 97 級']:
+    assert f(spoof) is None, spoof
+print('CHAT SPOOF BLOCKED PASS')
