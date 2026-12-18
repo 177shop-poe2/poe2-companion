@@ -7,6 +7,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: fix/v291-i18n}
-      - run: cat src/i18n/pkg/part-* > PoE2Companion_2.9.2_i18n_Windows_x64.zip && echo "625b06d59dac56a6aa2c3e57de675d8074b34d40a10b133aed8be9006eb550d6  PoE2Companion_2.9.2_i18n_Windows_x64.zip" | sha256sum -c -
+      - run: cat src/i18n/pkg/part-* > PoE2Companion_2.9.3_i18n_Windows_x64.zip && echo "007e76eb18eba62b6107dfca184812b7d9e3ef7aaab64cbe2e7cc83019478079  PoE2Companion_2.9.3_i18n_Windows_x64.zip" | sha256sum -c -
       - env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release create v2.9.2-i18n-preview PoE2Companion_2.9.2_i18n_Windows_x64.zip --repo 177shop-poe2/poe2-companion --prerelease --title "PoE2 Companion v2.9.2 i18n preview" --notes "EN/TW/zh language switch + auto client-language detect. Windows real-machine test pending." || gh release upload v2.9.2-i18n-preview PoE2Companion_2.9.2_i18n_Windows_x64.zip --repo 177shop-poe2/poe2-companion --clobber
+        run: gh release create v2.9.3-i18n-preview PoE2Companion_2.9.3_i18n_Windows_x64.zip --repo 177shop-poe2/poe2-companion --prerelease --title "PoE2 Companion v2.9.3 i18n preview" --notes "EN/TW/zh language switch + auto client-language detect. Windows real-machine test pending." || gh release upload v2.9.3-i18n-preview PoE2Companion_2.9.3_i18n_Windows_x64.zip --repo 177shop-poe2/poe2-companion --clobber
