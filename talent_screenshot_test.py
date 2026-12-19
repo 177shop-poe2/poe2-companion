@@ -56,7 +56,14 @@ dump('main'); dump_texts('main'); shot('01-main.png')
 clicked = find_click(['天赋图片', 'Passive tree', '天賦圖片'], 'talent-btn')
 time.sleep(4)
 dump('talent'); dump_texts('talent'); shot('02-talent.png')
-clicked2 = find_click(['打开完整BD', 'Open the full build', '177shop.com'], 'bd-link')
+# dump talent dialog controls
+from pywinauto import Desktop as _D
+for _w in _D(backend='uia').windows():
+    if '天赋' in (_w.window_text() or ''):
+        for _c in _w.descendants():
+            try: log('ctrl', _c.element_info.control_type, repr((_c.window_text() or '')[:80]), _c.rectangle())
+            except Exception: pass
+clicked2 = find_click(['打开完整BD', 'Open the full build'], 'bd-link')
 time.sleep(10)
 dump('browser'); shot('03-browser-anchor.png')
 if not clicked2:
