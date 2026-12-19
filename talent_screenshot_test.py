@@ -64,8 +64,21 @@ for _w in _D(backend='uia').windows():
             try: log('ctrl', _c.element_info.control_type, repr((_c.window_text() or '')[:80]), _c.rectangle())
             except Exception: pass
 clicked2 = find_click(['打开完整BD', 'Open the full build'], 'bd-link')
-time.sleep(10)
-dump('browser'); shot('03-browser-anchor.png')
+time.sleep(8)
+find_click(['关闭'], 'close-talent')
+time.sleep(2)
+# bring Edge front, dismiss welcome
+from pywinauto import Desktop as _D2
+for _w in _D2(backend='uia').windows():
+    if 'Edge' in (_w.window_text() or ''):
+        try:
+            _w.set_focus(); _w.maximize(); log('edge focus', _w.window_text())
+        except Exception as e: log('edge focus err', e)
+time.sleep(2); shot('03a-edge-welcome.png'); dump_texts('edge')
+for _k in [['Start without'], ['Start browsing'], ['Get started'], ['Confirm and start browsing'], ['Skip'], ['Not now'], ['Start']]:
+    if find_click(_k, 'edge-dismiss'): time.sleep(3); break
+time.sleep(5)
+dump('browser'); dump_texts('browser'); shot('03-browser-anchor.png')
 if not clicked2:
     log('fallback open anchor directly')
     os.startfile('https://177shop.com/poe2-class-mercenary.html#gemling-ground-ignite-bd')
