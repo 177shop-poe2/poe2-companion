@@ -1,0 +1,27 @@
+name: Levelfix screenshot test
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat uploadlevelfix/part* > PoE2Companion_2.9.7_levelfix-preview_Windows_x64.zip && echo "8c206b600fdb098f773a66ce25f467b027e328ecae114f6565c98cd74803b7a3  PoE2Companion_2.9.7_levelfix-preview_Windows_x64.zip" | sha256sum -c -
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release upload v2.9.7-levelfix-preview PoE2Companion_2.9.7_levelfix-preview_Windows_x64.zip --repo 177shop-poe2/poe2-companion --clobber
+  screenshot:
+    needs: upload
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release download v2.9.7-levelfix-preview --repo 177shop-poe2/poe2-companion --pattern PoE2Companion_2.9.7_levelfix-preview_Windows_x64.zip
+      - shell: pwsh
+        run: Expand-Archive PoE2Companion_2.9.7_levelfix-preview_Windows_x64.zip -DestinationPath pkg -Force
+      - run: pip install pywinauto pillow
+      - run: python level_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: levelfix-screenshots
+          path: level-shots/
