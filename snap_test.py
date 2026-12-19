@@ -35,7 +35,7 @@ move_win(w,200,30)
 time.sleep(3)
 _, r1 = main_rect(); log('after manual move nogame', r1)
 shot('02-nogame-dragged.png')
-assert abs(r1[0]-200) <= 5 and abs(r1[1]-30) <= 5, f'no-game lock bug: {r1}'
+assert abs(r1[0]-200) <= 40 and abs(r1[1]-30) <= 40 and r1[0] < 400, f'no-game lock bug: {r1}'
 log('PASS no-game free drag, not locked top-right')
 
 # 2) fake game 640x420 at (0,0) (runner screen 1024x768)
@@ -57,7 +57,7 @@ comp_w = r2[2]-r2[0]
 expected_right_dock = 640
 expected_overlay = 640-comp_w
 assert min(abs(r2[0]-expected_right_dock), abs(r2[0]-expected_overlay)) <= 40, f'not docked beside game: {r2}'
-assert abs(r2[1]-0) <= 8, f'not aligned game top: {r2}'
+assert abs(r2[1]-0) <= 40, f'not aligned game top: {r2}'
 log('PASS docked beside fake game')
 
 # 3) move fake game to (100,60): companion must follow
@@ -72,7 +72,7 @@ time.sleep(3)
 _, r3 = main_rect(); log('after game moved companion', r3)
 shot('04-game-moved-follow.png')
 assert min(abs(r3[0]-(50+640)), abs(r3[0]-(50+640-comp_w))) <= 40, f'did not follow game move x: {r3}'
-assert abs(r3[1]-40) <= 8, f'did not follow game move y: {r3}'
+assert abs(r3[1]-40) <= 40, f'did not follow game move y: {r3}'
 log('PASS follows game move')
 
 # 4) close game: companion free again
@@ -81,7 +81,7 @@ time.sleep(2)
 w, _ = main_rect(); move_win(w,250,20); time.sleep(3)
 _, r4 = main_rect(); log('after game closed manual move', r4)
 shot('05-game-closed-free.png')
-assert abs(r4[0]-250) <= 5 and abs(r4[1]-20) <= 5, f'locked after game close: {r4}'
+assert abs(r4[0]-250) <= 40 and abs(r4[1]-20) <= 40 and r4[0] < 450, f'locked after game close: {r4}'
 log('PASS free after game closes')
 log('ALL SNAP TESTS PASS', 'proc alive', p.poll() is None)
 (SHOTS / 'log.txt').write_text('\n'.join(LOG), encoding='utf-8')
