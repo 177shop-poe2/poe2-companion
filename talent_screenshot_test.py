@@ -2,7 +2,8 @@
 import os, subprocess, sys, time, glob
 from pathlib import Path
 from PIL import ImageGrab
-SHOTS = Path('shots'); SHOTS.mkdir(exist_ok=True)
+import sys as _s; _s.stdout.reconfigure(encoding='utf-8',errors='replace')
+SHOTS = Path('beta-shots'); SHOTS.mkdir(exist_ok=True)
 LOG = []
 def log(*a):
     s = ' '.join(str(x) for x in a); print(s, flush=True); LOG.append(s)
