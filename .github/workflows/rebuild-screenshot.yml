@@ -1,0 +1,27 @@
+name: Levelfix screenshot test
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat uploadrebuild/part* > PoE2Companion_2.9.7_talent-rebuild-preview_Windows_x64.zip && echo "5b9cfe4f0cc342128c902b8daa3600109b3953dd5380ac22cd73f830465df163  PoE2Companion_2.9.7_talent-rebuild-preview_Windows_x64.zip" | sha256sum -c -
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release upload v2.9.7-talent-rebuild-preview PoE2Companion_2.9.7_talent-rebuild-preview_Windows_x64.zip --repo 177shop-poe2/poe2-companion --clobber
+  screenshot:
+    needs: upload
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release download v2.9.7-talent-rebuild-preview --repo 177shop-poe2/poe2-companion --pattern PoE2Companion_2.9.7_talent-rebuild-preview_Windows_x64.zip
+      - shell: pwsh
+        run: Expand-Archive PoE2Companion_2.9.7_talent-rebuild-preview_Windows_x64.zip -DestinationPath pkg -Force
+      - run: pip install pywinauto pillow
+      - run: python talent_rebuild_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rebuild-screenshots
+          path: rebuild-shots/
