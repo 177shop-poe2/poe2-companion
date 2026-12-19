@@ -54,8 +54,10 @@ time.sleep(12)
 log('proc alive', p.poll() is None)
 dump('main'); dump_texts('main'); shot('01-main.png')
 clicked = find_click(['天赋图片', 'Passive tree', '天賦圖片'], 'talent-btn')
-time.sleep(4)
-dump('talent'); dump_texts('talent'); shot('02-talent.png')
+time.sleep(12)
+dump('talent'); dump_texts('talent'); shot('02-talent-web-sync.png')
+find_click(['放大','Zoom in','+'],'zoom-in')
+time.sleep(2); shot('02b-talent-zoom.png'); dump_texts('talent-zoom')
 # dump talent dialog controls
 from pywinauto import Desktop as _D
 for _w in _D(backend='uia').windows():
