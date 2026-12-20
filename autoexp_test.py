@@ -93,6 +93,7 @@ log('PASS settings snap entry removed')
 find_click(['取消','Cancel','关闭','Close'],'settings-close'); time.sleep(2)
 
 # OCR Auto: click supplemental scan, TC title + 等級 text
+move_win(gw,720,60); mw0,_,_=main_win(); move_win(mw0,20,20); time.sleep(3)
 clicked=find_click(['补充识别','補充識別','Alt'],'scan-btn')
 time.sleep(20); shot('04-ocr.png')
 ot=all_texts(); oj='\n'.join(ot)
