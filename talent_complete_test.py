@@ -43,7 +43,8 @@ log('talent-texts',[x[:160] for x in t if any(k in x for k in ('Mobalytics','202
 assert clicked,'talent button not found'
 assert 'Mobalytics' in joined,'source platform not shown in talent window'
 assert '2026-12-1' in joined,'source date not shown'
-assert ('原文' in joined),'original-tree notice not shown'
+assert ('原文' in joined),'original link notice not shown'
+assert ('截图' in joined or 'Screenshots' in joined),'screenshot caption not shown'
 assert 'campaign_' not in joined and '0.5.5' not in joined,'old generic/old version still shown'
 log('PASS talent window shows new route source+date, no old generic')
 # switch route/class if combobox present: click second route-ish control is fragile; screenshot zoom instead
