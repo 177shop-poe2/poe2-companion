@@ -72,6 +72,8 @@ assert '2.9.10' in joined,'v2.9.10 not shown'
 assert '42' in joined,'log level 42 not shown'
 for bad in ('補充識別','补充识别','Backup detection','自動掃描','自动扫描'):
     assert bad not in joined,'Auto entry still present: '+bad
+assert 'Auto' not in texts,'Auto button still on main: '+repr(texts[:20])
+assert '等待識別職業' not in joined and '等待识别职业' not in joined,'main recommendation not following class: '+joined[:800]
 log('PASS tw launch, log level follow, no Auto entry on main')
 
 # settings: no auto-scan switch / interval
