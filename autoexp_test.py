@@ -78,7 +78,7 @@ log('PASS no dock when game appears')
 from pywinauto import Desktop
 gw=None
 for win in Desktop(backend='uia').windows():
-    if '流亡黯道' in (win.window_text() or ''): gw=win; break
+    if (win.window_text() or '').strip()=='流亡黯道2': gw=win; break
 assert gw,'fake TC game not found'
 move_win(gw,600,200); time.sleep(4)
 _,r2,_=main_win(); log('game moved rect',r2)
