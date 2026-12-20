@@ -28,7 +28,7 @@ def main_win():
     from pywinauto import Desktop
     for w in Desktop(backend='uia').windows():
         t=w.window_text() or ''
-        if ('开荒助手' in t or 'Companion' in t) and 'Path of Exile 2' != t.strip() and '流亡黯道' not in t:
+        if ('開荒助手' in t or '开荒助手' in t) and '流亡黯道2' != t.strip():
             r=w.rectangle(); return w,(r.left,r.top,r.right,r.bottom),t
     return None,None,''
 def move_win(w,x,y):
@@ -59,10 +59,10 @@ env=dict(os.environ); env['POE2_CLIENT_TXT']=str(client); env['POE2_COMPANION_HO
 p=subprocess.Popen([os.path.abspath(exe)],cwd=str(Path(exe).parent),env=env)
 time.sleep(16); log('alive',p.poll() is None); shot('01-main.png')
 w,r0,title=main_win(); log('main',repr(title),r0); assert w
-texts=all_texts(); joined='\n'.join(texts)
+w2,_,_=main_win(); texts=[w2.window_text()]+[(c.window_text() or '') for c in w2.descendants()]; joined='\n'.join(texts)
 log('version',[t[:100] for t in texts if '2.9.' in t][:10])
 assert '2.9.9' in joined,'v2.9.9 not shown'
-assert '26' in joined,'stale log_path blocked Auto: initial level 26 not shown'
+assert ('等級 26' in joined or '等级 26' in joined or '26' in [x.strip() for x in texts]),'stale log_path blocked Auto: initial level 26 not shown: '+joined[:500]
 log('PASS launch v2.9.9 + stale log_path auto-recovery level 26')
 
 # snap removed: fake game appears/moves, companion must NOT dock/follow
@@ -86,7 +86,7 @@ assert abs(r2[0]-200)<=40 and abs(r2[1]-30)<=40,f'snap still following {r2}'
 log('PASS no follow when game moves')
 
 # settings: no snap entry
-find_click(['设置','Settings','設定'],'settings-btn'); time.sleep(3); shot('03-settings.png')
+assert find_click(['設定','设置','Settings'],'settings-btn'),'settings button not found'; time.sleep(3); shot('03-settings.png')
 st='\n'.join(all_texts())
 assert '吸附' not in st and 'Auto-dock' not in st,'snap entry still in settings'
 log('PASS settings snap entry removed')
@@ -99,21 +99,23 @@ ot=all_texts(); oj='\n'.join(ot)
 log('ocr texts',[t[:140] for t in ot if any(k in t for k in ('OCR','识别','識別','41','mss','未找到'))][:20])
 assert 'mss' not in oj,'mss missing error still present'
 assert clicked,'scan button not found'
-log('PASS OCR ran without mss error; level41 shown=', '41' in oj)
+mw,_,_=main_win(); mt='\n'.join([mw.window_text()]+[(c.window_text() or '') for c in mw.descendants()]); log('main after ocr',mt[:600]); assert ('等級 41' in mt or '等级 41' in mt),'OCR TC level 41 not read'
+log('PASS OCR TC level 41')
 
 # level chain: TC level + zone + spoof + rebind
 with open(client,'a',encoding='utf-8') as f:
     f.write('2026/12/21 01:01:00 2 abc [INFO Client 999] : MaoMerc（傭兵）現在等級為 42 級\n')
     f.write('2026/12/21 01:01:10 2 abc [INFO Client 999] : 您已進入獅眼守望。\n')
 time.sleep(5); shot('05-tc-42.png')
-t2=all_texts(); log('texts42',[x for x in t2 if '42' in x][:10])
+mw,_,_=main_win(); t2=[mw.window_text()]+[(c.window_text() or '') for c in mw.descendants()]; log('texts42',[x for x in t2 if '42' in x][:10])
 assert any('42' in x for x in t2),'TC level 42 not shown'
 with open(client,'a',encoding='utf-8') as f:
     f.write('2026/12/21 01:02:00 3 abc [INFO Client 999] #路人: MaoMerc (傭兵) 現在等級為 99 級\n')
     f.write('2026/12/21 01:02:10 3 abc [INFO Client 999] : NewWitch (女巫) 現在等級 7 級\n')
 time.sleep(5); shot('06-rebind.png')
-t3=all_texts(); log('texts rebind',[x for x in t3 if '99' in x or x.strip()=='7' or '等级 7' in x or '等級 7' in x][:10])
-assert not any(x.strip()=='99' for x in t3),'chat spoof 99 accepted'
+mw,_,_=main_win(); t3=[mw.window_text()]+[(c.window_text() or '') for c in mw.descendants()]; j3='\n'.join(t3); log('texts rebind',[x for x in t3 if '99' in x or '7' in x][:10])
+assert '99' not in j3,'chat spoof 99 accepted'
+assert ('等級 7' in j3 or '等级 7' in j3),'rebind level 7 not shown: '+j3[:500]
 log('PASS TC level/zone, spoof blocked, rebind attempted')
 g.terminate(); p.terminate()
 print('AUTOEXP TEST PASS')
