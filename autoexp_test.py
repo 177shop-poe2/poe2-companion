@@ -102,6 +102,14 @@ assert clicked,'scan button not found'
 mw,_,_=main_win(); mt='\n'.join([mw.window_text()]+[(c.window_text() or '') for c in mw.descendants()]); log('main after ocr',mt[:600]); assert ('等級 41' in mt or '等级 41' in mt),'OCR TC level 41 not read'
 log('PASS OCR TC level 41')
 
+# talent auto-jump to current class (monk from log)
+assert find_click(['天賦圖片','天赋图片'],'talent-btn'),'talent button not found'
+time.sleep(4); shot('04b-talent.png')
+tt=all_texts(); tj='\n'.join(tt)
+log('talent texts',[x[:100] for x in tt if any(k in x for k in ('僧','monk','Monk','天賦','天赋'))][:15])
+assert ('僧侶' in tj or '僧侣' in tj or 'monk' in tj.lower()),'talent did not auto-jump to monk'
+find_click(['關閉','关闭','Close'],'talent-close'); time.sleep(2)
+log('PASS talent auto-jump monk')
 # level chain: TC level + zone + spoof + rebind
 with open(client,'a',encoding='utf-8') as f:
     f.write('2026/12/21 01:01:00 2 abc [INFO Client 999] : MaoMerc（傭兵）現在等級為 42 級\n')
