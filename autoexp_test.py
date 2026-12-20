@@ -69,8 +69,8 @@ log('PASS launch v2.9.9 + stale log_path auto-recovery level 26')
 move_win(w,200,30); time.sleep(2)
 Path('fake_game.py').write_text(
  "import tkinter as tk\nroot=tk.Tk(); root.title('流亡黯道2'); root.geometry('900x600+700+100')\n"
- "tk.Label(root,text='等級 41',font=('Arial',64)).pack(anchor='nw')\n"
- "tk.Label(root,text='傭兵',font=('Arial',64)).pack(anchor='nw')\nroot.mainloop()\n",encoding='utf-8')
+ "tk.Label(root,text='等級 41',font=('Microsoft JhengHei',36)).pack(anchor='nw')\n"
+ "tk.Label(root,text='傭兵',font=('Microsoft JhengHei',36)).pack(anchor='nw')\nroot.mainloop()\n",encoding='utf-8')
 g=subprocess.Popen([sys.executable,'fake_game.py'])
 time.sleep(5); _,r1,_=main_win(); log('with game rect',r1); shot('02-game-no-dock.png')
 assert abs(r1[0]-200)<=40 and abs(r1[1]-30)<=40,f'snap still docking {r1}'
