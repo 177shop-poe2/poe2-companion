@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cat uploadv2910/part* > PoE2Companion_2.9.10-preview_Windows_x64.zip && echo "88022ec86992de091407e588c37a9044072859a6c219265170624dbc9f72a5da  PoE2Companion_2.9.10-preview_Windows_x64.zip" | sha256sum -c -
+      - run: cat uploadv2910/part* > PoE2Companion_2.9.10-preview_Windows_x64.zip && echo "4b337848fa4431ffb9d34871e04ca649f27e7d715f11ec30edfa630b1c2f742a  PoE2Companion_2.9.10-preview_Windows_x64.zip" | sha256sum -c -
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: gh release upload v2.9.10-preview PoE2Companion_2.9.10-preview_Windows_x64.zip --repo 177shop-poe2/poe2-companion --clobber
   screenshot:
