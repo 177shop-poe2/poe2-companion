@@ -57,7 +57,8 @@ def launch(lang, home_name, client_text):
     client.write_text(client_text,encoding='utf-8')
     env=dict(os.environ); env['POE2_CLIENT_TXT']=str(client); env['POE2_COMPANION_HOME']=str(home.resolve()); env['POE2COMPANION_LANG']=lang
     p=subprocess.Popen([exe],cwd=str(Path(exe).parent),env=env)
-    time.sleep(14); log('alive',lang,p.poll() is None)
+    time.sleep(10)
+    find_click(['是','Yes'],'bind-confirm-'+lang); time.sleep(4); log('alive',lang,p.poll() is None)
     assert p.poll() is None, 'app exited '+lang
     return p
 
@@ -100,8 +101,15 @@ find_click(['關閉','关闭','Close'],'talent-close'); time.sleep(2)
 
 # rebind to monk ascendancy via log, talent follows
 with open(client,'a',encoding='utf-8') as f:
+    f.write('2026/12/21 01:04:00 2 abc [INFO Client 999] #路人: MaoMerc (傭兵) 現在等級為 99 級\n')
+    f.write('2026/12/21 01:04:10 2 abc [INFO Client 999] : Teammate（女巫）現在等級為 88 級\n')
+time.sleep(5)
+find_click(['否','No'],'teammate-decline'); time.sleep(3); shot('04a-teammate-ignored.png')
+tj0='\n'.join(all_texts()); assert '88' not in tj0 and '99' not in tj0,'teammate/spoof hijacked: '+tj0[:500]
+log('PASS chat spoof + teammate ignored')
+with open(client,'a',encoding='utf-8') as f:
     f.write('2026/12/21 01:05:00 2 abc [INFO Client 999] : MaoMonk（夏烏拉信徒）現在等級為 43 級\n')
-time.sleep(5); shot('04-rebind-monk.png')
+time.sleep(5); find_click(['是','Yes'],'switch-confirm'); time.sleep(3); shot('04-rebind-monk.png')
 assert find_click(['天賦圖片','天赋图片'],'talent-btn2'); time.sleep(4); shot('05-talent-monk-tw.png')
 tt=all_texts(); tj='\n'.join(tt)
 log('talent monk texts',[x[:120] for x in tt if any(k in x for k in ('僧侶','夏烏拉','已自動'))][:15])
@@ -142,4 +150,4 @@ for lang,shotname,btn,goods,bads in [
     find_click(['關閉','关闭','Close'],'talent-close-'+lang); time.sleep(2)
     p.terminate(); time.sleep(2)
 
-print('V2910 TEST PASS')
+print('V300 TEST PASS')
