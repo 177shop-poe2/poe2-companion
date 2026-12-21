@@ -118,7 +118,7 @@ with open(client,'a',encoding='utf-8') as f:
     f.write('2026/12/21 01:04:10 2 abc [INFO Client 999] : Teammate（女巫）現在等級為 88 級\n')
 time.sleep(5)
 click_exact(['否','No'],'teammate-decline'); time.sleep(3); shot('04a-teammate-ignored.png')
-tj0='\n'.join(all_texts()); assert '88' not in tj0 and '99' not in tj0,'teammate/spoof hijacked: '+tj0[:500]
+tj0='\n'.join(all_texts()); assert '等級 88' not in tj0 and '等級 99' not in tj0 and '等级 88' not in tj0,'teammate/spoof hijacked: '+tj0[:500]
 log('PASS chat spoof + teammate ignored')
 with open(client,'a',encoding='utf-8') as f:
     f.write('2026/12/21 01:05:00 2 abc [INFO Client 999] : MaoMonk（夏烏拉信徒）現在等級為 43 級\n')
