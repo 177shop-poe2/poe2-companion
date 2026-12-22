@@ -2,9 +2,9 @@
 
 **[English](#english) | [繁體中文](#繁體中文)**
 
-Current version / 目前版本: **v2.9.8**
+Current version / 目前版本: **v3.0.1-preview (test build / 測試版)**
 
-Download / 下載: [v2.9.8 Release](https://github.com/177shop-poe2/poe2-companion/releases/tag/v2.9.8) · [All releases](https://github.com/177shop-poe2/poe2-companion/releases)
+Download / 下載: [v3.0.1-preview Release](https://github.com/177shop-poe2/poe2-companion/releases/tag/v3.0.1-preview) · [All releases](https://github.com/177shop-poe2/poe2-companion/releases)
 
 ---
 
@@ -13,8 +13,8 @@ Download / 下載: [v2.9.8 Release](https://github.com/177shop-poe2/poe2-compani
 A portable Windows leveling companion for Path of Exile 2. Unzip and run, no installation.
 
 ### Download
-1. **Direct link**: [PoE2Companion_2.9.8_Windows_x64.zip](https://github.com/177shop-poe2/poe2-companion/releases/download/v2.9.8/PoE2Companion_2.9.8_Windows_x64.zip)
-2. **Release page**: [v2.9.8](https://github.com/177shop-poe2/poe2-companion/releases/tag/v2.9.8) · [All releases](https://github.com/177shop-poe2/poe2-companion/releases)
+1. **Direct link**: [PoE2Companion_3.0.1-preview_Windows_x64.zip](https://github.com/177shop-poe2/poe2-companion/releases/download/v3.0.1-preview/PoE2Companion_3.0.1-preview_Windows_x64.zip)
+2. **Release page**: [v3.0.1-preview](https://github.com/177shop-poe2/poe2-companion/releases/tag/v3.0.1-preview) · [All releases](https://github.com/177shop-poe2/poe2-companion/releases)
 3. **Website tools page**: [177shop.com Tools](https://177shop.com/en/poe2-tools.html)
 4. **Offline loot filter**: [releases/filter-v2](https://github.com/177shop-poe2/poe2-companion/tree/main/releases/filter-v2) (exe and offline HTML)
 
@@ -40,8 +40,8 @@ Website: [177shop.com](https://177shop.com/en/). Unofficial fan tool, not affili
 Windows 免安裝版開荒助手，解壓即可使用。台服《流亡黯道2》與國際服繁體介面皆可。
 
 ### 下載
-1. **直鏈**：[PoE2Companion_2.9.8_Windows_x64.zip](https://github.com/177shop-poe2/poe2-companion/releases/download/v2.9.8/PoE2Companion_2.9.8_Windows_x64.zip)
-2. **Release 頁面**：[v2.9.8](https://github.com/177shop-poe2/poe2-companion/releases/tag/v2.9.8) · [全部版本](https://github.com/177shop-poe2/poe2-companion/releases)
+1. **直鏈**：[PoE2Companion_3.0.1-preview_Windows_x64.zip](https://github.com/177shop-poe2/poe2-companion/releases/download/v3.0.1-preview/PoE2Companion_3.0.1-preview_Windows_x64.zip)
+2. **Release 頁面**：[v3.0.1-preview](https://github.com/177shop-poe2/poe2-companion/releases/tag/v3.0.1-preview) · [全部版本](https://github.com/177shop-poe2/poe2-companion/releases)
 3. **網站工具頁**：[177shop.com 工具頁](https://177shop.com/zh-tw/poe2-tools.html)
 4. **離線過濾器**：[releases/filter-v2](https://github.com/177shop-poe2/poe2-companion/tree/main/releases/filter-v2)（exe 版與離線 HTML 版）
 
