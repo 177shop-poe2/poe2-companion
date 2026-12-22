@@ -85,7 +85,7 @@ Ideal-state DPS estimates (all inference, pending in-game testing; ideal state a
 - Acolyte of Chayula with Nighthowl: about 0.94-1.32 million DPS; with optional layers about 1.13-1.69 million.
 - Level 45 start: about 80,000-180,000 DPS on bosses; about 150,000-250,000 if supply works; about 50,000-110,000 if it does not.
 - Oracle low-input version: about 1.88 million DPS; about 1.08 million if supply does not work.
-- Spirit Walker: about 2.40-2.76 million DPS.
+- Invoker: about 2.40-2.76 million DPS.
 - Chronomancer: about 2.24-2.43 million DPS.
 - Infernalist: a real level 95 character (2026-12-20) shows about 1.87 million DPS on panel (hits plus bleed); inference: Bloodmoon Crystals are likely not counted there, adding roughly 0.5 million DPS at one trigger per second, pending damage-number testing. Its manual cast rate (about 3.15 presses per second) breaks the low-input rule, so it stays a candidate, not the main line.
 
@@ -111,8 +111,47 @@ Ideal-state DPS estimates (all inference, pending in-game testing; ideal state a
 
 - 夏烏拉侍僧加夜嚎版：約 94-132 萬/秒；可選層疊上約 113-169 萬。
 - 45 級啟動：Boss 約 8-18 萬/秒；供給成立約 15-25 萬；供給不成立約 5-11 萬。
-- 先知低操作版：約 188 萬/秒；供給不成立約 108 萬。
-- 祈靈者（Spirit Walker）：約 240-276 萬/秒。
-- 時空術士（Chronomancer）：約 224-243 萬/秒。
-- 驅炎使（Infernalist）：真人 95 級號（2026-12-20）面板約 187 萬/秒（擊中加流血）；推斷水晶大概率沒算進去，觸發 1 次/秒再加約 50 萬/秒，待跳字驗證。其手動約 3.15 次/秒連按違反低操作，只作候選不換主線。
+- 天啟先知低操作版：約 188 萬/秒；供給不成立約 108 萬。
+- 祈靈者（Invoker）：約 240-276 萬/秒。
+- 時空幻術師（Chronomancer）：約 224-243 萬/秒。
+- 獄火師（Infernalist）：真人 95 級號（2026-12-20）面板約 187 萬/秒（擊中加流血）；推斷水晶大概率沒算進去，觸發 1 次/秒再加約 50 萬/秒，待跳字驗證。其手動約 3.15 次/秒連按違反低操作，只作候選不換主線。
 
+---
+
+## Update 2026-12-22: conception timeline and thinking logic (provenance)
+
+Publication date is 2026-12-22, but the conception started earlier. This timeline is reconstructed from dated local derivation records and conversation records. Estimates are inference pending in-game testing unless stated as observed facts. The order matters: an earlier exploration came first, then the Oracle and Chronomancer routes, then the Acolyte of Chayula preliminary plan that became the first test version.
+
+Thinking logic throughout: start from a cheap new unique whose rule changes how ailments interact, verify each link against game data before trusting it, prefer a short self-feeding loop over stacked multipliers, keep input low, and test the core cheaply on a character mao already has before spending on ceiling versions. When a link failed verification, that line was cut rather than defended.
+
+1. 2026-12-15 - Start of conception. mao agreed to co-develop two theory builds, one around Shattered Moon dual ailments (freeze plus bleed) and one around Ashcaller; the Shattered Moon line is the ancestor of this record. Research that day found Shattered Moon was a genuine blank space with no established build. First mechanism idea: Nighthowl makes a freezing hit always inflict bleeding, then later hits on a bleeding and frozen target trigger Bloodmoon Crystals. A first illustrated gear, skill, and tree sheet was delivered the same day. Damage was to be maximised first, survival second, with resistances kept as a floor.
+2. 2026-12-15 to 2026-12-16 - First correction round. Verification showed true hands-off self-play is impossible: every trigger source needs freeze first, so the first freeze must be manual. Crystal maths was corrected: of four shards from one trigger, only one can damage the same enemy, so single-target estimates counting all four were withdrawn. Conversion direction was worked out: Blueflame Bracers convert fire to cold and Call of the Brotherhood converts lightning to cold, opening three damage pools into the bleed base. Ball Lightning was evaluated as a high-frequency hit supplier. A minimal-swap test on mao's existing Monk was planned instead of levelling a Witch first, with Shattered Moon and Nighthowl checked in the official market at roughly 1 and 3 Exalted Orbs at that time.
+3. 2026-12-17 - The full-auto line was abandoned. mao judged that building a fully self-walking build around this wand was fundamentally unrealistic; the Firestorm opener and the long-press version were dropped, and the topic was paused until test data existed. This abandoned line is not the current build; it is recorded here so the provenance chain is complete.
+4. 2026-12-20 - Restart with new rules set by mao. mao actively restarted the freeze-bleed divergence and set the design rules that still govern this record: low input (three presses per second is too much), the triggered skill only has to freeze fast and wide rather than deal damage, damage stacks from several angles at once, and no summons mixed in without a reason. A forced-freeze scan that day identified the ascendancy sources that let non-cold damage build freeze, including Weaving Cold for Acolyte of Chayula and the Invoker avatar form.
+5. Oracle route (Druid), proposed 2026-12-20 evening, before the Chayula plan. Core mechanism: Shattered Moon grants Arohongui's Bloodmoon itself, so repeated casts stack freeze buildup and bleed chance; Oracle guaranteed critical hits stabilise the bleed base; Blueflame Bracers convert fire to cold so fire damage feeds the bleed base; a chronal sceptre offhand adds clones for hit supply. Inference estimates: low-input version about 1.88 million DPS, about 1.08 million if the supply link fails; ceiling about 2.6-2.8 million if the fate-alignment layers work as read. Ranking: first for low input and ease, top tier for ceiling. Why not first to test: it needs levelling a Druid, and its supply link (volatile ice, clones, triggered hits feeding Bloodmoon Crystals) is unproven.
+6. Chronomancer route (Sorceress), compared 2026-12-20 in the same-gear comparison. Core mechanism: time-based defence and cooldown recovery keep the crystal trigger cycle short and steady, with low input. Inference estimate: about 2.24-2.43 million DPS. Ranking: steadiest cycle, but ceiling below Invoker and a longer passive-tree journey. Kept as a stable candidate, not the main line.
+7. Invoker route (Monk), compared 2026-12-20. Core mechanism: the avatar form makes all damage contribute to freeze buildup for its duration. Inference estimate: about 2.40-2.76 million DPS, top tier on paper with Oracle. Trade-offs: avatar coverage unproven and critical chance must be stacked manually to about 60 percent.
+8. Acolyte of Chayula preliminary plan, 2026-12-20 night - the turn to the test version. mao judged this version playable and set its identity: Weaving Cold only handles freezing, damage comes from the Bloodmoon bleed and Bloodmoon Crystals. A complete level 45 illustrated plan with per-slot priorities was delivered that night. Inference estimate about 0.94-1.32 million DPS, lower than Oracle because chaos damage does not enter the bleed base and Nighthowl occupies the amulet slot. Why the project switched to Chayula for testing despite lower paper damage: mao already has the Monk, Blueflame Bracers were already in hand, and the level 45 core was cheap enough (roughly 23-25 Exalted Orbs in that day's snapshot) to verify the loop - freezing hit bleeds, later hits trigger crystals, refreeze interval - before levelling Oracle or Invoker. Ceiling routes stay candidates until the supply link is proven.
+9. 2026-12-21 - Refinement round. mao corrected the trigger choice: not Comet by default, the triggered skill only freezes. Ember Fusillade was selected after form, freeze, supply, and mana comparison, because Blueflame Bracers already convert its fire to cold without a ring slot. Frostflame was measured by mao at 60 Spirit, forcing a full Spirit recalculation and offhand trade-off review. A damage-omission audit and level 45 starting-damage estimate were added. All figures remained inference pending testing; mao explicitly planned to test personally rather than trust the calculations.
+10. 2026-12-22 - Infernalist comparison, kept separate for provenance. A real level 95 Infernalist character by Coooleen was published on 2026-12-20 and only found by us on 2026-12-22. Same base as our routes (Shattered Moon plus Blueflame Bracers, fire converted to cold feeding bleed) but a different engine: The Covenant, Demon Form, and Archmage, with manual casting about 3.15 times per second and negative sustain. Panel about 1.87 million DPS from hits plus bleed; inference: Bloodmoon Crystals are likely uncounted there, roughly plus 0.5 million DPS at one trigger per second, pending damage-number testing. It proves single-hit size is reachable; it is not our design and breaks the low-input rule, so it ranks as a later candidate.
+11. 2026-12-22 - Decision and record. After the comparison, mao judged Acolyte of Chayula the route most suitable to actually play first. This provenance record was written at 16:53 Asia/Shanghai and published as plain text on GitHub the same day. The website guide is deliberately not written yet; detailed guide content waits for in-game test results, which will be appended with dates without changing the original record date.
+
+---
+
+## 更新 2026-12-22：構思時間線與思維邏輯（溯源）
+
+發布日期是 2026-12-22，但構思更早開始。本時間線依有日期的本地推導紀錄與對話紀錄重建。除明寫實測事實外，數值全部是推斷、待實測。順序很重要：先有更早一段探索，接著天啟先知與時空幻術師兩條路線，最後才是夏烏拉侍僧初步方案，成為第一個實測版。
+
+全程思維邏輯：從便宜的新傳奇出發，看它的規則如何改變異常狀態互動；每一環先查遊戲資料核實再相信；寧要短而自餵的循環，不要堆乘區；操作保持低頻；先用 mao 現成角色便宜測核心，再花錢追上限版。哪一環核實不過，就砍掉那條線，不硬撐。
+
+1. 2026-12-15 - 構思開始。mao 同意共創兩套理論構筑，一套圍繞破碎之月雙異常（冰凍加流血），一套圍繞 Ashcaller；破碎之月這條是本留底的源頭。當天研究發現破碎之月是真空白、尚無成型構筑。第一個機制想法：夜嚎讓凍住的擊中必定流血，後續擊中打流血加冰凍目標觸發 Bloodmoon Crystals。當天交付第一份裝備、技能、天賦圖文配裝單。傷害先做到最大、生存其次，抗性守底線。
+2. 2026-12-15 至 2026-12-16 - 第一輪修正。核實證明真放手自走做不到：所有觸發來源都要先冰凍，首凍必須手動。水晶算法修正：一次觸發四片碎片只有一片能打中同一敵人，按四片全中算的單體估算撤回。轉傷方向理清：藍焰護腕火轉冰、Call of the Brotherhood 電轉冰，三系傷害池一起進流血底座。球狀閃電被評估為高頻擊中供給。實測路線改為先拿 mao 現成僧侶最小換裝測核心，不先練女巫；當時官方市集實查破碎之月約 1 崇高石、夜嚎約 3 崇高石。
+3. 2026-12-17 - 完全自走線放棄。mao 判斷圍繞這把魔杖做完全自走構筑根本上不現實；火焰風暴起手與長按版一併放棄，話題暫停，等實測數據。這條已放棄的線不是現行構筑，寫在這裡是為了溯源鏈完整。
+4. 2026-12-20 - 按 mao 新規矩重啟。mao 主動重啟冰凍流血發散，並定下至今有效的設計規矩：低操作（一秒按三下太費手）、觸發技能只管快速冰凍有範圍不靠傷害、增傷多角度並行堆、不無緣無故混入召喚。當天強制冰凍全掃找出讓非冰冷傷害貢獻冰凍積蓄的升華來源，包括夏烏拉侍僧的編織冰冷與祈靈者的化身形態。
+5. 天啟先知路線（德魯伊），2026-12-20 傍晚提出，排在夏烏拉方案之前。核心機制：破碎之月自帶 Arohongui's Bloodmoon，重複施放疊冰凍積蓄與流血機率；天啟先知必定暴擊穩住流血底座；藍焰護腕火轉冰，火焰傷害進流血底座；副手時之沙權杖分身補擊中供給。推斷估算：低操作版約 188 萬/秒，供給命門不成立約 108 萬；命運對齊層成立上限約 260-280 萬。排位：低操作與省心第一，上限第一梯隊。為什麼不先測：要另練德魯伊，且供給命門（揮發冰、分身、觸發擊中能否餵 Bloodmoon Crystals）未證實。
+6. 時空幻術師路線（女術者），2026-12-20 同裝備對比中成條。核心機制：時間系防禦與冷卻恢復讓水晶觸發循環短而穩，操作低。推斷估算約 224-243 萬/秒。排位：循環最穩，但上限低於祈靈者、天賦路程較長。保留為穩定候選，不作主線。
+7. 祈靈者路線（僧侶），2026-12-20 對比。核心機制：化身期間全傷害貢獻冰凍積蓄。推斷估算約 240-276 萬/秒，紙面與天啟先知同屬上限第一梯隊。取捨：化身覆蓋率未證實，暴擊率要自己堆到約 60%。
+8. 夏烏拉侍僧初步方案，2026-12-20 晚 - 轉向實測版。mao 判斷這版可以玩並定下定位：編織冰冷只管凍，傷害靠血月流血與水晶兌現。當晚交付 45 級完整圖文方案與每部位優先級。推斷估算約 94-132 萬/秒，低於天啟先知，原因是混沌傷害不進流血底座、夜嚎占項鍊位。為什麼紙面較低仍轉夏烏拉先測：mao 手頭已有僧侶、藍焰護腕已到手、45 級核心便宜（當天快照約 23-25 崇高石），能先驗證循環本身 - 凍住必流血、後續擊中觸發水晶、再凍間隔 - 再決定練天啟先知或祈靈者。上限路線在供給命門證實前只作候選。
+9. 2026-12-21 - 細化輪。mao 糾正觸發選型：不預設彗星，觸發技能只管凍。餘燼齊射經形態、冰凍、供給、魔力對比後選定，因為藍焰護腕本來就把它的火焰轉冰冷、不占戒指位。Frostflame 經 mao 實測占 60 精魂，觸發精魂全重算與副手取捨複核。傷害漏項審計與 45 級啟動傷害估算補上。全部數值仍是推斷待實測；mao 明說要自己實測，不全信計算。
+10. 2026-12-22 - 獄火師對比，溯源上分開寫。真人 95 級獄火師號由 Coooleen 於 2026-12-20 發布，我們 2026-12-22 才掃到。底座與我們相同（破碎之月加藍焰護腕，火轉冰餵流血），發動機不同：The Covenant、惡魔形態、Archmage，手動約一秒按 3.15 次且續航為負。面板約 187 萬/秒（擊中加流血）；推斷水晶大概率未算入，觸發一秒一次約再加 50 萬/秒，待跳字驗證。它證明單次擊中量級可達；它不是我們的設計且違反低操作，只作後續候選。
+11. 2026-12-22 - 拍板與留底。對比後 mao 判斷夏烏拉侍僧是最適合先實際玩的路線。本溯源留底於 16:53 Asia/Shanghai 寫定，同日以明文發布於 GitHub。網站攻略刻意先不寫；詳細攻略等實測結果，結果帶日期追加，不改原始留底日期。
