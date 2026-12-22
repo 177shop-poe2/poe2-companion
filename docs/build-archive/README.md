@@ -1,54 +1,63 @@
-# Acolyte of Chayula - Shattered Moon Freeze-Bleed Chain (Original Build Record)
+# Acolyte of Chayula - Shattered Moon Freeze-Bleed Idea Record
 
 Record date: 2026-12-22 16:53 Asia/Shanghai
-Authors: mao and Muse (mao set the loop idea and trade-offs; Muse verified each mechanic, ran the numbers, and wrote the records)
-Status: theory build pending in-game testing. Strength is not claimed as proven.
+Authors: mao and Muse. This is an idea-direction record for provenance, not a detailed guide. Detailed gear, tree, and numbers come later after in-game testing. Everything marked inference is unproven until tested.
 
-Core loop (original combination):
-Weaving Cold (Threads of Chaos) only handles freezing; damage comes from Arohongui's Bloodmoon bleed and Bloodmoon Crystals. Each link feeds the next. Waking Dream spawns Flames of Chayula; stepping on purple flames grants extra chaos damage. Weaving Cold makes chaos damage from hits contribute to freeze buildup. Blueflame Bracers convert 100% of fire damage to cold damage. A manual skill freezes the enemy. Nighthowl makes hits that freeze targets always inflict bleeding. Later hits on a bleeding and frozen target trigger Blood Moon Crystals from Shattered Moon. Cast on Elemental Ailment automatically fires Ember Fusillade to spread freeze and add hits.
+## Core idea
 
-Key trade-offs (set by mao):
-- Low input: three presses per second is too much. Manual opener is fine; the build should become semi-automatic later.
-- The triggered skill only needs fast, wide freeze, not damage. Ember Fusillade, converted from fire to cold by Blueflame Bracers, goes into Cast on Elemental Ailment.
-- No summons mixed in without a reason. Damage stacks from several angles at once (increased damage and ailment damage together).
-- Comfortable version budget around 20 Divine Orbs, based on market snapshot prices.
+Freeze first, bleed second, crystals third. Each link feeds the next: Waking Dream flames give extra chaos damage, Weaving Cold (Threads of Chaos) lets chaos hits build freeze, Blueflame Bracers convert fire to cold so a fire skill becomes a freeze tool, Nighthowl turns a freezing hit into guaranteed bleeding, and Shattered Moon triggers Bloodmoon Crystals on bleeding and frozen targets. Cast on Elemental Ailment firing Ember Fusillade is there to spread freeze and add hits automatically, not for its own damage.
 
-Baseline (pending testing):
-- Acolyte of Chayula with Nighthowl: estimated 0.94-1.32 million DPS; with optional layers about 1.13-1.69 million. Oracle low-input version about 1.88 million.
-- Supply question: whether Frostflame, clones, or triggered hits can feed Bloodmoon Crystals. Not claimed until tested.
-- At record time mao's Monk was level 41, not yet Acolyte of Chayula, without Shattered Moon; Blueflame Bracers already obtained. A level 45 low-cost test checklist is ready.
+## Why build it this way
 
-Evidence chain:
-Dated derivation records from 2026-12-20 onward: loop-chain write-up, level 45 playable illustrated guide, Ember Fusillade five-socket links, Frostflame 60 Spirit recalculation, damage omission audit, and daily divergence notes.
+The point is a short self-feeding loop with low input. One manual opener freezes, the amulet guarantees the bleed, the wand crystals do the heavy work, and the triggered skill keeps freeze and hits going without pressing three buttons a second. Damage is meant to stack from several angles at once rather than one single multiplier, and summons are deliberately left out because they would need a different tree and break the loop identity.
 
-Hashes (SHA-256 of local source files):
-038fd74dc511f5d0c47da5ed051d24548a24591f9c87fabe22e3e76f9e6103e9  local original record 2026-12-22
-fafabeb4449696d1b02d26ac56afa2f221efce9a8594769ca23911142afa77fa  local level 45 illustrated guide 2026-12-20
-bc12b80cc8baea2d5c887ea3b187b2bb42d3db9f2d575121a4a3073ce795207d  local loop-chain write-up 2026-12-20
+## Trade-off direction
 
-Name check (official English / Taiwan Traditional Chinese):
-Acolyte of Chayula / 夏烏拉侍僧; Waking Dream / 夢醒; Threads of Chaos - Weaving Cold / 混沌之絲 - 編織冰冷; Shattered Moon / 破碎之月; Nighthowl / 夜嚎; Blueflame Bracers, Ember Fusillade, Cast on Elemental Ailment, Arohongui's Bloodmoon, Bloodmoon Crystals kept in English where the Taiwan name was not verified.
+Freeze reliability before raw damage. Semi-automatic before full manual. Cheap test first before expensive upgrades. If a link does not feed the next link, it gets cut, however good it looks on paper.
+
+## Inferences (all pending in-game testing)
+
+- Inference: Acolyte of Chayula is the best first test because mao already has the Monk, Blueflame Bracers are in hand, and Shattered Moon plus Nighthowl are cheap enough to test the loop at level 45 before spending real currency.
+- Inference: Oracle is the higher-ceiling, lower-input version on paper, because guaranteed critical hits stabilise the bleed base; estimated around 1.88 million DPS, unproven.
+- Inference: Acolyte of Chayula with Nighthowl is estimated around 0.94-1.32 million DPS, or about 1.13-1.69 million with optional layers; unproven, and the estimate drops hard if the supply link fails.
+- Inference: candidate order after Chayula and Oracle is Invoker and Chronomancer for ceiling, then Infernalist as a later candidate after a real player was seen running Shattered Moon with demon form; that player's version is manual and sustain-negative, so it proves hit size, not a copyable playstyle.
+- Inference: the supply question is the make-or-break point - whether Frostflame, clones, or triggered hits can feed Bloodmoon Crystals often enough. If they cannot, the loop still freezes and bleeds but the crystal damage falls away.
+- Inference: purple-flame uptime decides freeze stability before the third ascendancy; early testing should judge freeze reliability, not headline DPS.
+
+## What to test first
+
+Does the freezing hit always bleed with Nighthowl. Do later hits trigger Bloodmoon Crystals, and how often. Does Frostflame on or off change crystal frequency. How long a campaign boss actually takes. Results will be appended with dates; this record date stays fixed.
+
+Hashes of local derivation records (SHA-256): 038fd74dc511f5d0c47da5ed051d24548a24591f9c87fabe22e3e76f9e6103e9 / fafabeb4449696d1b02d26ac56afa2f221efce9a8594769ca23911142afa77fa / bc12b80cc8baea2d5c887ea3b187b2bb42d3db9f2d575121a4a3073ce795207d
 
 ---
 
-夏烏拉侍僧 - 破碎之月冰凍流血鏈（原創構筑留底）
+# 夏烏拉侍僧 - 破碎之月冰凍流血思路留底
 
 留底日期：2026-12-22 16:53 Asia/Shanghai
-作者：mao 與 Muse 共創（mao 給循環思路與取捨，Muse 逐環查機制、算數值、落文件）
-狀態：理論構筑待實測，未宣稱強度成立。
+作者：mao 與 Muse。這是思路方向留底，不是詳細攻略；裝備、天賦、數值等實測後再補。標推斷的全部未證實。
 
-核心循環（原創組合）：
-編織冰冷（混沌之絲）只管凍，傷害靠 Arohongui's Bloodmoon 流血與 Bloodmoon Crystals，每一環餵下一環。夢醒生夏烏拉之炎，踩紫焰得額外混沌；編織冰冷讓擊中混沌貢獻冰凍積蓄；Blueflame Bracers 把 100% 火焰傷害轉為冰冷傷害；手動技能凍住怪；夜嚎讓凍住目標的擊中必定造成流血；後續擊中打流血加冰凍目標，觸發破碎之月的 Blood Moon Crystals；Cast on Elemental Ailment 自動放 Ember Fusillade 擴凍補擊中。
+## 核心思路
 
-關鍵取捨（mao 定）：
-- 低操作：一秒按三下太費手，要半自走；手動起手可以，後期半自走。
-- 觸發技能只管快速冰凍有範圍，不靠傷害；Ember Fusillade 經 Blueflame Bracers 火轉冰，放進 Cast on Elemental Ailment。
-- 不無緣無故混入召喚；增傷多角度並行堆（inc 傷害、異常傷害一起堆）。
-- 造價約 20 神聖石舒服版，市集快照大概價。
+先凍、再流血、後水晶，每一環餵下一環：夢醒的夏烏拉之炎給額外混沌，編織冰冷讓混沌擊中累積冰凍，藍焰護腕把火焰轉冰冷、讓火系技能變冰凍工具，夜嚎讓凍住的擊中必定流血，破碎之月在流血加冰凍目標上觸發水晶。Cast on Elemental Ailment 自動放餘燼齊射，是為了擴凍補擊中，不是靠它打傷害。
 
-基線（待實測）：
-- 夏烏拉侍僧加夜嚎版推斷約 94-132 萬/秒，可選層疊上約 113-169 萬；先知低操作約 188 萬。
-- 供給命門：Frostflame、分身、觸發擊中能否餵 Bloodmoon Crystals，未實測前不宣稱成立。
-- 留底時 mao 僧侶 41 級未轉夏烏拉侍僧、無破碎之月，Blueflame Bracers 已到手；45 級低成本實測清單已備。
+## 為什麼這樣搭
 
-證據鏈與雜湊：見上方英文段，2026-12-20 起逐日推導紀錄與 SHA-256 清單。
+要的是短循環自餵、低操作：手動起手凍住，項鏈保流血，魔杖水晶打主力，觸發技能自動續冰凍與擊中，不用一秒按三下。增傷多角度一起堆，不押單一乘區；召喚故意不混入，因為那要重配天賦、會把循環身分打散。
+
+## 取捨方向
+
+冰凍可靠性先於面板傷害，半自走先於全手動，便宜實測先於砸錢升級。哪一環不餵下一環就砍，哪怕紙面好看。
+
+## 推斷（全部待實測）
+
+- 推斷：夏烏拉侍僧最適合先測，因為 mao 已有僧侶號、藍焰護腕已到手，破碎之月加夜嚎便宜，45 級就能低成本驗循環。
+- 推斷：先知是上限更高、更省心的版本，必暴穩住流血底座，推估約 188 萬/秒，未證實。
+- 推斷：夏烏拉侍僧加夜嚎推估約 94-132 萬/秒，可選層疊上約 113-169 萬，未證實；供給環不成立會掉很多。
+- 推斷：候選排序夏烏拉與先知之後是祈靈者、時空術士拚上限，驅炎使排後面，有真人用惡魔形態玩破碎之月，但那版手動且續航為負，證明的是單次擊中大小，不是可抄打法。
+- 推斷：供給是命門，Frostflame、分身、觸發擊中能否餵水晶決定成敗；餵不起來就只剩冰凍加流血，水晶傷害掉光。
+- 推斷：第三次昇華前紫焰覆蓋決定冰凍穩不穩，早期實測先看凍得住不住，不看面板秒傷。
+
+## 先測什麼
+
+凍住的擊中是否必流血，後續擊中觸發水晶頻率多少，Frostflame 開關差多少，劇情 Boss 實際打多久。結果帶日期追加，本留底日期不改。
