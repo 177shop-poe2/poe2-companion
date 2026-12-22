@@ -1,7 +1,7 @@
 # Acolyte of Chayula - Shattered Moon Freeze-Bleed Idea Record
 
 Record date: 2026-12-22 16:53 Asia/Shanghai
-Authors: mao and Muse. This is an idea-direction record for provenance, not a detailed guide. Detailed gear, tree, and numbers come later after in-game testing. Everything marked inference is unproven until tested.
+Authors: 177shop.com and Muse. This is an idea-direction record for provenance, not a detailed guide. Detailed gear, tree, and numbers come later after in-game testing. Everything marked inference is unproven until tested.
 
 ## Core idea
 
@@ -35,7 +35,7 @@ Hashes of local derivation records (SHA-256): 038fd74dc511f5d0c47da5ed051d24548a
 # 夏烏拉侍僧 - 破碎之月冰凍流血思路留底
 
 留底日期：2026-12-22 16:53 Asia/Shanghai
-作者：mao 與 Muse。這是思路方向留底，不是詳細攻略；裝備、天賦、數值等實測後再補。標推斷的全部未證實。
+作者：177shop.com 與 Muse。這是思路方向留底，不是詳細攻略；裝備、天賦、數值等實測後再補。標推斷的全部未證實。
 
 ## 核心思路
 
